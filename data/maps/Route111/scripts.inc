@@ -8,6 +8,8 @@ Route111_MapScripts::
 Route111_OnLoad:
 	call_if_unset FLAG_REGI_DOORS_OPENED, Route111_EventScript_CloseDesertRuins
 	call_if_eq VAR_MIRAGE_TOWER_STATE, 1, Route111_EventScript_ShowTemporaryMirageTower
+	call_if_lt VAR_MAUVILLE_CITY_STATE, 5, Route111_EventScript_HideMemeSafari
+	call_if_eq VAR_MAUVILLE_CITY_STATE, 5, Route111_EventScript_ShowMemeSafari
 	end
 
 Route111_EventScript_CloseDesertRuins::
@@ -36,6 +38,19 @@ Route111_EventScript_ShowTemporaryMirageTower::
 	setmetatile 19, 58, METATILE_Mauville_MirageTower_Tile10, FALSE
 	setmetatile 20, 58, METATILE_Mauville_MirageTower_Tile11, FALSE
 	return
+	end
+
+Route111_EventScript_HideMemeSafari::
+    setmetatile 14, 131, 0x091, FALSE
+    setmetatile 14, 130, 0x091, FALSE
+    return
+    end
+
+Route111_EventScript_ShowMemeSafari::
+    setmetatile 14, 131, 0x0A7, FALSE
+    setmetatile 14, 130, 0x09F, FALSE
+    return
+    end
 
 Route111_OnTransition:
 	setvar VAR_TRAINER_HILL_IS_ACTIVE, 0
@@ -46,6 +61,7 @@ Route111_OnTransition:
 	call Route111_EventScript_CheckSetSandstorm
 	call GabbyAndTy_EventScript_UpdateLocation
 	goto_if_not_defeated TRAINER_VICKY, Route111_EventScript_SetWinstratesNotDefeated
+	goto_if_eq VAR_MAUVILLE_CITY_STATE, 4, Route111_EventScript_SetTobyInPlace
 	end
 
 Route111_EventScript_SetFallingPlayerGfx::
@@ -557,9 +573,202 @@ Route111_EventScript_Branden::
 	msgbox Route111_Text_BrandenPostBattle, MSGBOX_AUTOCLOSE
 	end
 
+Route111_EventScript_SetTobyInPlace::
+    setobjectxy LOCALID_ROUTE111_TOBY, 16, 134
+    setobjectxyperm LOCALID_ROUTE111_TOBY, 16, 134
+    end
+
+Route111_EventScript_TobyFinal::
+    lock
+    setspeaker SP_NAME_TOBY
+    setvar VAR_MAUVILLE_CITY_STATE, 4
+    setobjectxy LOCALID_ROUTE111_TOBY, 22, 128     @ Move Toby to 22, 128
+    setobjectxyperm LOCALID_ROUTE111_TOBY, 22, 128
+    addobject LOCALID_ROUTE111_TOBY
+    clearflag FLAG_HIDE_ROUTE_116_DEVON_EMPLOYEE
+    applymovement LOCALID_ROUTE111_TOBY, Route111_Movement_Toby
+    waitmovement 0
+    setspeaker SP_NAME_TOBY
+    msgbox Route111_Text_TobyFinal, MSGBOX_DEFAULT
+    closemessage
+    release
+    end
+
+Route111_EventScript_TobyTalk::
+    lock
+    faceplayer
+    setspeaker SP_NAME_TOBY
+    goto_if_eq VAR_MAUVILLE_CITY_STATE, 4, Route111_EventScript_TobyFinalAsk
+    msgbox Route111_Text_TobyFinalPost3, MSGBOX_DEFAULT
+    release
+    end
+
+Route111_EventScript_TobyFinalAsk:
+    msgbox Route111_Text_TobyFinalQuestion, MSGBOX_YESNO
+    goto_if_eq VAR_RESULT, YES, Route111_EventScript_TobyFinalAskBattle
+    setspeaker SP_NAME_TOBY
+    msgbox Route111_Text_TobyFinalQuestionNo, MSGBOX_DEFAULT
+    release
+    end
+
+Route111_EventScript_TobyFinalAskBattle::
+    trainerbattle_no_intro TRAINER_TOBY_4, Route111_EventScript_Text_TobyDefeat
+    setvar VAR_MAUVILLE_CITY_STATE, 5
+    setspeaker SP_NAME_TOBY
+    msgbox Route111_Text_TobyFinalPost, MSGBOX_DEFAULT
+    closemessage
+Route111_EventScript_TobyReward::
+    setspeaker 0
+    multichoice 12, 0, MULTI_FINAL_REWARD, FALSE
+    switch VAR_RESULT
+    case 0, Route111_EventScript_TobyRewardBasic
+    case 1, Route111_EventScript_TobyRewardGreat
+    case 2, Route111_EventScript_TobyRewardUltra
+    case 3, Route111_EventScript_TobyRewardMaster
+    goto Route111_EventScript_TobyReward
+
+Route111_EventScript_TobyRewardBasic::
+    giveitem ITEM_GACHA_TICKET_BASIC, 50
+    goto Route111_EventScript_TobyReward2
+
+Route111_EventScript_TobyRewardGreat::
+    giveitem ITEM_GACHA_TICKET_GREAT, 25
+    goto Route111_EventScript_TobyReward2
+
+Route111_EventScript_TobyRewardUltra::
+    giveitem ITEM_GACHA_TICKET_ULTRA, 10
+    goto Route111_EventScript_TobyReward2
+
+Route111_EventScript_TobyRewardMaster::
+    giveitem ITEM_GACHA_TICKET_MASTER, 3
+    goto Route111_EventScript_TobyReward2
+
+Route111_EventScript_TobyReward2::
+    setspeaker SP_NAME_TOBY
+    msgbox Route111_Text_TobyFinalPost2, MSGBOX_DEFAULT
+    closemessage
+    applymovement LOCALID_ROUTE111_TOBY, Common_Movement_FaceUp
+    waitmovement 0
+    setvar 0x8004, 1 @Vertical
+    setvar 0x8005, 4 @Horizontal
+    setvar 0x8006, 6 @Number of shakes
+    setvar 0x8007, 4 @Shake delay
+    special ShakeCamera
+    waitstate
+    delay 40
+    setmetatile 14, 131, 0x0A7, FALSE
+    setmetatile 14, 130, 0x09F, FALSE
+    playse SE_UNLOCK
+    special DrawWholeMapView
+    waitse
+    delay 40
+    faceplayer
+    setspeaker SP_NAME_TOBY
+    msgbox Route111_Text_TobyFinalPost3, MSGBOX_DEFAULT
+    closemessage
+    applymovement LOCALID_ROUTE111_TOBY, Route111_Movement_Toby2
+    waitmovement 0
+    release
+    end
+
+Route111_Movement_Toby::
+    walk_down
+    walk_down
+    walk_down
+    walk_down
+    walk_down
+    walk_down
+    walk_left
+    walk_left
+    walk_left
+    walk_left
+    walk_left
+    walk_left
+    face_down
+    step_end
+
+Route111_Movement_Toby2::
+    walk_up
+    walk_up
+    walk_left
+    face_down
+    step_end
+
+Route111_EventScript_Text_TobyDefeat::
+    .string "…\p"
+    .string "Stellar. Absolutely stellar.$"
+
 Route111_EventScript_TrainerHillSign::
 	msgbox Route111_Text_TrainerHillSign, MSGBOX_SIGN
 	end
+
+Route111_Text_TobyFinal::
+    .string "Hey, Andrew. Welcome to the finale.\p"
+    .string "This point is officially the end of\n"
+    .string "ANDY EMERALD.\p"
+    .string "After this, there is minimal changes to\n"
+    .string "the game. A few routes have edited\l"
+    .string "POKEMON on them, including with the\l"
+    .string "day/night different pokemon feature.\p"
+    .string "But aside from that, it's just vanilla\n"
+    .string "EMERALD.\p"
+    .string "This game has been super fun to make for\n"
+    .string "you, so I'm super pleased you managed to\l"
+    .string "make it to the finale. If you do get\l"
+    .string "here, please let me know what you\l"
+    .string "thought of the game!\p"
+    .string "I probably spent around 250 hours on\n"
+    .string "this ROM, if not more. It was super fun\l"
+    .string "to make, though! I wouldn't have spent\l"
+    .string "this much effort on something I didn't\l"
+    .string "enjoy.\p"
+    .string "Anyway. For the final task, we are ending\n"
+    .string "in a simple battle, like normal.\p"
+    .string "6v6. A mix of my favourite meme-mon as\n"
+    .string "well as some of my favourite POKEMON in\l"
+    .string "general.\p"
+    .string "You don't need to do the battle now! So\n"
+    .string "let me know when you are ready for the\l"
+    .string "finale!$"
+
+Route111_Text_TobyFinalQuestion::
+    .string "Are you ready to battle?$"
+
+Route111_Text_TobyFinalQuestionNo::
+    .string "No worries. Let me know when you are\n"
+    .string "ready!$"
+
+Route111_Text_TobyFinalPost::
+    .string "Congrats! You have past the last battle!\p"
+    .string "For the final reward, I actually have two\n"
+    .string "things for you.\p"
+    .string "One: You will get to pick your reward of\n"
+    .string "GACHA tickets. You can choose 50 BASIC\l"
+    .string "tickets, 25 GREAT tickets, 10 ULTRA\l"
+    .string "tickets, or 3 MASTER tickets.\p"
+    .string "And a reminder: You CAN get legendary\n"
+    .string "mons in the MASTER tier GACHA machine!\p"
+    .string "Two: Behind me will open up and lead to an\n"
+    .string "area I like to call the {LQ}Meme Safari{RQ}!\p"
+    .string "This area contains EVERY single Pokemon\n"
+    .string "that has received a meme sprite change,\l"
+    .string "as well as the Pokemon added to the game\l"
+    .string "that didn't replace Pokemon, such as\l"
+    .string "Steve, the UK, Iran, etc!\p"
+    .string "You get free reign here. So feel free to\n"
+    .string "check that out!\p"
+    .string "First, lets pick your first reward!$"
+
+Route111_Text_TobyFinalPost2::
+    .string "Fair enough. I'll open up the safari now,\n"
+    .string "too!$"
+
+Route111_Text_TobyFinalPost3::
+    .string "Thanks again for playing to the end, mate.\p"
+    .string "Hope you had a blast playing it!$"
+
+Route111_Text_Test:
+    .string "This script isn't finished yet."
 
 Route111_Text_BattleOurFamily:
 	.string "Hello! I take it you're a traveler.\p"

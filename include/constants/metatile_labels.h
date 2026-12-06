@@ -461,11 +461,16 @@
 #define METATILE_PalletTown_OaksLabDoor  0x2AC
 
 // gTileset_Petalburg
-#define METATILE_Petalburg_Door_BirchsLab   0x249
-#define METATILE_Petalburg_Door_Littleroot  0x248
-#define METATILE_Petalburg_Door_Oldale      0x287
-#define METATILE_Petalburg_FakeDoor         0x24F
-#define METATILE_Petalburg_FakeDoorTop      0x247
+#define METATILE_Petalburg_Door_BirchsLab     0x249
+#define METATILE_Petalburg_Door_Littleroot    0x248
+#define METATILE_Petalburg_Door_Oldale        0x287
+#define METATILE_Petalburg_EAST_FLOWER_WARP   0x237
+#define METATILE_Petalburg_FakeDoor           0x24F
+#define METATILE_Petalburg_FakeDoorTop        0x247
+#define METATILE_Petalburg_NORTH_FLOWER_WARP  0x257
+#define METATILE_Petalburg_SOUTH_FLOWER_WARP  0x22F
+#define METATILE_Petalburg_TREE_WARP_RIGHT    0x213
+#define METATILE_Petalburg_WEST_FLOWER_WARP   0x25F
 
 // gTileset_PetalburgGym
 #define METATILE_PetalburgGym_Door                0x224
