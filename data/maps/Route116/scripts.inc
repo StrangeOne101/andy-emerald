@@ -9,7 +9,8 @@ Route116_OnTransition:
 	call_if_eq VAR_SHOULD_END_ABNORMAL_WEATHER, 1, AbnormalWeather_EventScript_HideMapNamePopup
 	call_if_eq VAR_ABNORMAL_WEATHER_LOCATION, ABNORMAL_WEATHER_ROUTE_116_NORTH, AbnormalWeather_StartGroudonWeather
 	call_if_eq VAR_ABNORMAL_WEATHER_LOCATION, ABNORMAL_WEATHER_ROUTE_116_SOUTH, AbnormalWeather_StartGroudonWeather
-	call_if_set FLAG_TRAINER_TOBY_ROUTE_116, Route116_EventScript_ShowToby
+	call TobyCommon
+	call_if_set FLAG_TRAINER_TOBY_ROUTE_116, TobyShow
 	end
 
 Route116_EventScript_SetWandasBoyfriendPos::
@@ -340,11 +341,6 @@ Route116_EventScript_MovementToby::
     emote_exclamation_mark
     delay_16
     step_end
-
-Route116_EventScript_ShowToby::
-    addobject LOCALID_ROUTE116_TOBY
-    setvar VAR_TEMP_A, 1
-    end
 
 Route116_Text_TobyIntro::
     .string "Boo!$"

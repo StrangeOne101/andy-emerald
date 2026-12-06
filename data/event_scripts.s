@@ -1015,7 +1015,7 @@ gText_HadQuiteAnExperienceTakeRest::
 	.string "{PLAYER}! What are you doing here?\p"
 	.string "…\p"
 	.string "You got a POKéMON? And it fainted?\n"
-	.string "Seriously?! Come on, you can do\n"
+	.string "Seriously?! Come on, you can do\l"
 	.string "better than that!$"
 
 gText_MomExplainHPGetPotions::

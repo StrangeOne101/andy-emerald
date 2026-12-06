@@ -514,12 +514,8 @@ PetalburgWoods_Text_CraigPostBattle:
 `
 
 script PetalburgWoods_OnTransition {
-    call_if_set(FLAG_TRAINER_TOBY_PETALBURG_WOODS, PetalburgWoods_ShowToby)
-}
-
-script PetalburgWoods_ShowToby {
-    addobject(LOCALID_PETALBURGWOODS_TOBY)
-    setvar(VAR_TEMP_A, 1)
+    call(TobyCommon)
+    call_if_set(FLAG_TRAINER_TOBY_PETALBURG_WOODS, TobyShow)
 }
 
 script PetalburgWoods_EventScript_TobyEncounter {

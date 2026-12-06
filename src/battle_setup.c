@@ -55,6 +55,7 @@
 #include "constants/trainers.h"
 #include "constants/trainer_hill.h"
 #include "constants/weather.h"
+#include "constants/rgb.h"
 #include "fishing.h"
 
 enum TransitionType
@@ -970,14 +971,36 @@ void ChooseStarter(void)
 
 static void CB2_GiveStarter(void)
 {
-    u16 starterMon;
+    //u16 starterMon;
 
-    *GetVarPointer(VAR_STARTER_MON) = gSpecialVar_Result;
-    starterMon = GetStarterPokemon(gSpecialVar_Result);
-    ScriptGiveStarter(starterMon, 5);
-    ResetTasks();
+    //*GetVarPointer(VAR_STARTER_MON) = gSpecialVar_Result;
+    //starterMon = GetStarterPokemon(gSpecialVar_Result);
+    //ScriptGiveStarter(starterMon, 5);
+    //ResetTasks();
+
+    switch (gMain.state)
+            {
+                case 0:
+                    *GetVarPointer(VAR_STARTER_MON) = gSpecialVar_Result;
+                    u16 starterMon = GetStarterPokemon(gSpecialVar_Result);
+                   ScriptGiveMon(starterMon, 5, ITEM_NONE);
+                    ResetTasks();
+                    BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+                    gMain.state++;
+                    break;
+                case 1:
+                    UpdatePaletteFade();
+                    if (!gPaletteFade.active)
+                            gMain.state++;
+                    break;
+                case 2:
+                default:
+                    FreeAllWindowBuffers();
+                    SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
+                    return;
+                }
     //PlayBattleBGM();
-    SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
+    //SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
     //BattleTransition_Start(B_TRANSITION_BLUR);
 }
 

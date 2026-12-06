@@ -280,6 +280,7 @@ Route109_EventScript_MrBriney::
 	end
 
 Route109_EventScript_HaveNotDeliveredDevonGood::
+    setspeaker SP_NAME_BOATBOY
 	message Route109_Text_BrineySailToDewfordQuestion
 	msgbox Route109_Text_BrineySailToDewfordQuestion, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, Route109_EventScript_StayHere
@@ -297,6 +298,7 @@ Route109_EventScript_DeliveredDevonGoods::
 	end
 
 Route109_EventScript_SailToDewford::
+    setspeaker SP_NAME_BOATBOY
 	msgbox Route109_Text_BrineyDewfordItIs, MSGBOX_DEFAULT
 	closemessage
 	goto Route109_EventScript_StartDepartForDewford

@@ -10,6 +10,8 @@ Route117_OnTransition:
 	@ set flags for OW daycare mons
 	setflag FLAG_TEMP_1
 	setflag FLAG_TEMP_2
+	call TobyCommon
+	call_if_set FLAG_TRAINER_TOBY_ROUTE_117, TobyShow
 	getdaycaregfx VAR_OBJ_GFX_ID_0, VAR_OBJ_GFX_ID_1, VAR_TEMP_0, VAR_TEMP_1
 	switch VAR_RESULT
 	case 2, Route117_EventScript_ShowDaycareMon1

@@ -5,7 +5,8 @@ DewfordTown_MapScripts::
 
 DewfordTown_OnTransition:
 	setflag FLAG_VISITED_DEWFORD_TOWN
-	call_if_set FLAG_TRAINER_TOBY_DEWFORD, DewfordTown_EventScript_ShowToby
+	call TobyCommon
+	call_if_set FLAG_TRAINER_TOBY_DEWFORD, TobyShow
     end
 
 DewfordTown_OnLoad:
@@ -686,11 +687,6 @@ DewfordTown_EventScript_MovementToby::
     emote_exclamation_mark
     delay_16
     step_end
-
-DewfordTown_EventScript_ShowToby::
-    addobject LOCALID_ROUTE116_TOBY
-    setvar VAR_TEMP_A, 1
-    end
 
 DewfordTown_Text_TobyIntro::
     .string "I love this town! The boat was\n"

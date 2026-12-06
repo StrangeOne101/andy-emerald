@@ -19,7 +19,8 @@ EventScript_AccessPC::
 	case 0, EventScript_AccessPokemonStorage
 	case 1, EventScript_AccessPlayersPC
 	case 2, EventScript_AccessHallOfFame
-	case 3, EventScript_TurnOffPC
+	case 3, EventScript_AccesTobyListFromMenu
+	case 4, EventScript_TurnOffPC
 	case MULTI_B_PRESSED, EventScript_TurnOffPC
 	end
 
@@ -29,6 +30,14 @@ EventScript_AccessPlayersPC::
 	special PlayerPC
 	goto EventScript_PCMainMenu
 	end
+
+EventScript_AccesTobyListFromMenu::
+    goto_if_unset FLAG_SYS_GAME_CLEAR, EventScript_TurnOffPC
+EventScript_AccessTobyList::
+    playse SE_PC_LOGIN
+    setflag FLAG_TEMP_E
+    goto TobyProgress_List
+    end
 
 EventScript_AccessPokemonStorage::
 	playse SE_PC_LOGIN
@@ -60,7 +69,7 @@ EventScript_TurnOffPC::
 	end
 
 EventScript_AccessHallOfFame::
-	goto_if_unset FLAG_SYS_GAME_CLEAR, EventScript_TurnOffPC
+	goto_if_unset FLAG_SYS_GAME_CLEAR, EventScript_AccessTobyList
 	playse SE_PC_LOGIN
 	special AccessHallOfFamePC
 	goto EventScript_AccessPC

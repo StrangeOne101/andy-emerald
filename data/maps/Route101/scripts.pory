@@ -5,19 +5,13 @@ raw `Route101_MapScripts::
 
 Route101_OnTransition:
 	@call ProfBirch_EventScript_UpdateLocation
-	call_if_set FLAG_TRAINER_TOBY_ROUTE_101, Route101_ShowToby
+	call TobyCommon
+	call_if_set FLAG_TRAINER_TOBY_ROUTE_101, TobyShow
 	end
 
 Route101_OnFrame:
 	@map_script_2 VAR_ROUTE101_STATE, 0, Route101_EventScript_HideMapNamePopup
 	.2byte 0
-
-Route101_ShowToby::
-    addobject LOCALID_ROUTE101_TOBY
-    setvar VAR_TEMP_A, 1
-    end
-
-
 
 
 Route101_EventScript_HideMapNamePopup::
@@ -160,9 +154,9 @@ text Route101_Text_TobyEncounter2 {
     "EMERALD. Silly me!\p"
     "LINKING CORDS are items that can be used\n"
     "on certain POK\eMON.\p"
-    "They will probably come in handy later!"
+    "They will probably come in handy later!\p"
     "What POK\eMON? Well, it's more fun if\n"
-    "I don't tell you!"
+    "I don't tell you!\p"
     "But it will be useful!"
 }
 

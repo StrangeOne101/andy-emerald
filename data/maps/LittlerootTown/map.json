@@ -3,7 +3,6 @@
   "name": "LittlerootTown",
   "layout": "LAYOUT_LITTLEROOT_TOWN",
   "music": "MUS_LITTLEROOT",
-  "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_LITTLEROOT_TOWN",
   "requires_flash": false,
   "weather": "WEATHER_SUNNY",
@@ -86,7 +85,7 @@
       "movement_range_y": 1,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "0x0",
+      "script": "LittlerootTown_EventScript_MayPlay",
       "flag": "FLAG_HIDE_LITTLEROOT_TOWN_RIVAL"
     },
     {
@@ -123,12 +122,12 @@
       "x": 19,
       "y": 6,
       "elevation": 0,
-      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_LEFT",
       "movement_range_x": 0,
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "NULL",
+      "script": "LittlerootTown_EventScript_MayPlay",
       "flag": "FLAG_HIDE_LITTLEROOT_TORCHIC"
     }
   ],
@@ -205,5 +204,6 @@
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_NORTH",
       "script": "LittlerootTown_EventScript_MaysHouseDoor"
     }
-  ]
+  ],
+  "region": "REGION_HOENN"
 }

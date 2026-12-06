@@ -1695,6 +1695,9 @@ enum __attribute__((packed)) Species
     SPECIES_YOURSELF,
     SPECIES_BMO,
     SPECIES_GRANITE, //For a granite showmonpic macro
+    SPECIES_IRAN,
+    SPECIES_UK,
+    SPECIES_STEVE,
     SPECIES_CUSTOM_END,
 
     SPECIES_EGG = SPECIES_CUSTOM_END,

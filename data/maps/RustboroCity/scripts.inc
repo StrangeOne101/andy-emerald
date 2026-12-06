@@ -423,6 +423,7 @@ RustboroCity_EventScript_RivalTrigger0::
 
 RustboroCity_EventScript_RivalTrigger1::
 	lockall
+	setvar VAR_OLDALE_RIVAL_STATE, 5
 	call RustboroCity_EventScript_PlayRivalMusic
 	applymovement LOCALID_RUSTBORO_RIVAL, Common_Movement_WalkInPlaceFasterDown
 	waitmovement 0
@@ -439,6 +440,7 @@ RustboroCity_EventScript_RivalTrigger1::
 
 RustboroCity_EventScript_RivalTrigger2::
 	lockall
+	setvar VAR_OLDALE_RIVAL_STATE, 5
 	call RustboroCity_EventScript_PlayRivalMusic
 	applymovement LOCALID_RUSTBORO_RIVAL, Common_Movement_WalkInPlaceFasterDown
 	waitmovement 0
@@ -455,6 +457,7 @@ RustboroCity_EventScript_RivalTrigger2::
 
 RustboroCity_EventScript_RivalTrigger3::
 	lockall
+	setvar VAR_OLDALE_RIVAL_STATE, 5
 	call RustboroCity_EventScript_PlayRivalMusic
 	applymovement LOCALID_RUSTBORO_RIVAL, Common_Movement_WalkInPlaceFasterDown
 	waitmovement 0
@@ -471,6 +474,7 @@ RustboroCity_EventScript_RivalTrigger3::
 
 RustboroCity_EventScript_RivalTrigger4::
 	lockall
+	setvar VAR_OLDALE_RIVAL_STATE, 5
 	call RustboroCity_EventScript_PlayRivalMusic
 	applymovement LOCALID_RUSTBORO_RIVAL, Common_Movement_WalkInPlaceFasterDown
 	waitmovement 0
@@ -487,6 +491,7 @@ RustboroCity_EventScript_RivalTrigger4::
 
 RustboroCity_EventScript_RivalTrigger5::
 	lockall
+	setvar VAR_OLDALE_RIVAL_STATE, 5
 	call RustboroCity_EventScript_PlayRivalMusic
 	applymovement LOCALID_RUSTBORO_RIVAL, Common_Movement_WalkInPlaceFasterDown
 	waitmovement 0
@@ -503,6 +508,7 @@ RustboroCity_EventScript_RivalTrigger5::
 
 RustboroCity_EventScript_RivalTrigger6::
 	lockall
+	setvar VAR_OLDALE_RIVAL_STATE, 5
 	call RustboroCity_EventScript_PlayRivalMusic
 	applymovement LOCALID_RUSTBORO_RIVAL, Common_Movement_WalkInPlaceFasterDown
 	waitmovement 0
@@ -519,6 +525,7 @@ RustboroCity_EventScript_RivalTrigger6::
 
 RustboroCity_EventScript_RivalTrigger7::
 	lockall
+	setvar VAR_OLDALE_RIVAL_STATE, 5
 	call RustboroCity_EventScript_PlayRivalMusic
 	applymovement LOCALID_RUSTBORO_RIVAL, Common_Movement_WalkInPlaceFasterDown
 	waitmovement 0

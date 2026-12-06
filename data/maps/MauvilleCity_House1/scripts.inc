@@ -1,5 +1,10 @@
 MauvilleCity_House1_MapScripts::
+    map_script MAP_SCRIPT_ON_TRANSITION, MauvilleCity_House1_OnTransition
 	.byte 0
+
+MauvilleCity_House1_OnTransition::
+    call TobyCommon
+    call_if_set FLAG_TRAINER_TOBY_MAUVILLE_CITY, TobyShow
 
 MauvilleCity_House1_EventScript_RockSmashDude::
 	lock
@@ -13,10 +18,56 @@ MauvilleCity_House1_EventScript_RockSmashDude::
 	release
 	end
 
+
 MauvilleCity_House1_EventScript_ReceivedRockSmash::
 	msgbox MauvilleCity_House1_Text_MonCanFlyOutOfSmashedRock, MSGBOX_DEFAULT
 	release
 	end
+
+MauvilleCity_EventScript_TobyTrigger::
+    lock
+    addobject LOCALID_MAUVILLE_CITY_TOBY
+    setspeaker SP_NAME_TOBY
+    playse SE_PIN
+    applymovement LOCALID_MAUVILLE_CITY_TOBY, MauvilleCity_EventScript_MovementToby
+    waitmovement 0
+    applymovement LOCALID_PLAYER, Common_Movement_FaceLeft
+    msgbox MauvilleCity_Text_TobyIntro, MSGBOX_NPC
+    trainerbattle_no_intro TRAINER_TOBY_MAUVILLE_CITY, MauvilleCity_Text_TobyDefeat
+    setspeaker SP_NAME_TOBY
+    msgbox MauvilleCity_Text_TobyAfter, MSGBOX_NPC
+    setvar VAR_TEMP_A, 1
+    setspeaker 0
+    giveitem ITEM_GACHA_TICKET_GREAT, 3
+    release
+    end
+
+MauvilleCity_EventScript_TobyTalk::
+    lock
+    setspeaker SP_NAME_TOBY
+    msgbox MauvilleCity_Text_TobyAfter, MSGBOX_NPC
+    release
+    end
+
+MauvilleCity_EventScript_MovementToby::
+    reveal_trainer
+    face_down
+    emote_exclamation_mark
+    delay_16
+    step_end
+
+MauvilleCity_Text_TobyIntro::
+    .string "Shazam! Did I take long to find this time?$"
+
+MauvilleCity_Text_TobyDefeat::
+    .string "NOOOOO!!!! CHICKEN JOCKEY!!!!$"
+
+MauvilleCity_Text_TobyAfter::
+    .string "The reward this time around is…\n"
+    .string "3 GREAT GACHA TICKETS!\p"
+    .string "If you don't know what these are for\n"
+    .string "yet, don't worry. They will be useful\l"
+    .string "VERY soon!$"
 
 MauvilleCity_House1_Text_ImRockSmashDudeTakeThis:
 	.string "Woohoo!\p"

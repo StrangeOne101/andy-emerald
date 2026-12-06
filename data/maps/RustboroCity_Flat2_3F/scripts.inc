@@ -11,7 +11,8 @@ RustboroCity_Flat2_3F_EventScript_Woman::
 	end
 
 RustboroCity_Flat2_3F_OnTransition::
-    call_if_set FLAG_TRAINER_TOBY_RUSTBORO_CITY, RustboroCity_Flat2_3F_EventScript_ShowToby
+    call TobyCommon
+    call_if_set FLAG_TRAINER_TOBY_RUSTBORO_CITY, TobyShow
     end
 
 RustboroCity_Flat2_3F_Text_PresidentCollectsRareStones:
@@ -43,11 +44,6 @@ RustboroCity_Flat2_3F_EventScript_TobyTalk::
     setspeaker SP_NAME_TOBY
     msgbox RustboroCity_Flat2_3F_Text_TobyAfter, MSGBOX_NPC
     release
-    end
-
-RustboroCity_Flat2_3F_EventScript_ShowToby::
-    addobject LOCALID_RUSTBOROCITY_FLAT2_3F_TOBY
-    setvar VAR_TEMP_A, 1
     end
 
 RustboroCity_Flat2_3F_Text_TobyIntro::

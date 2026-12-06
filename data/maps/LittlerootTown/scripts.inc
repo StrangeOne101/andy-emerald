@@ -110,7 +110,7 @@ LittlerootTown_OnTransition:
 	call Common_EventScript_SetupRivalGfxId
 	@call_if_eq VAR_LITTLEROOT_HOUSES_STATE_MAY, 4, LittlerootTown_EventScript_SetExitedHouseAfterLatiSSTicketEvent
 	@call_if_eq VAR_LITTLEROOT_HOUSES_STATE_BRENDAN, 4, LittlerootTown_EventScript_SetExitedHouseAfterLatiSSTicketEvent
-	call_if_eq VAR_LITTLEROOT_RIVAL_STATE, 3, LittlerootTown_EventScript_MayPlayOutside
+	call_if_eq VAR_OLDALE_RIVAL_STATE, 3, LittlerootTown_EventScript_MayPlayOutside
 	call_if_eq VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 1, LittlerootTown_EventScript_HideMapNamePopup
 	call_if_eq VAR_DEX_UPGRADE_JOHTO_STARTER_STATE, 2, LittlerootTown_EventScript_LeftLabAfterDexUpgrade
 	end
@@ -137,6 +137,8 @@ LittlerootTown_EventScript_MayPlayOutside::
 	clearflag FLAG_HIDE_LITTLEROOT_TOWN_RIVAL
 	clearflag FLAG_HIDE_LITTLEROOT_TORCHIC
 	setobjectmovementtype LOCALID_LITTLEROOT_RIVAL, MOVEMENT_TYPE_FACE_RIGHT
+	addobject LOCALID_LITTLEROOT_RIVAL
+	addobject LOCALID_LITTLEROOT_TORCHIC
 	return
 
 LittlerootTown_OnFrame:
@@ -452,6 +454,26 @@ LittlerootTown_EventScript_GiveRunningShoes::
 	closemessage
 	delay 30
 	return
+
+LittlerootTown_EventScript_MayPlay::
+    lock
+    setspeaker SP_NAME_MAY2
+    msgbox LittlerootTown_Text_MayPlay, MSGBOX_DEFAULT
+    closemessage
+    setspeaker 0
+    playmoncry SPECIES_TORCHIC, 0
+    msgbox LittlerootTown_Text_MayPlay2, MSGBOX_DEFAULT
+    waitmoncry
+    closemessage
+    release
+    end
+
+
+LittlerootTown_Text_MayPlay::
+    .string "Torchic! Use Ember!$"
+
+LittlerootTown_Text_MayPlay2::
+    .string "Piiiii!!!$"
 
 LittlerootTown_Text_SpareHouseDoor:
     .string "It's locked.$"

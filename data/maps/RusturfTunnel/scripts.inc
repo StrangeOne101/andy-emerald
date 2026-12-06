@@ -1,11 +1,17 @@
 RusturfTunnel_MapScripts::
 	map_script MAP_SCRIPT_ON_FRAME_TABLE, RusturfTunnel_OnFrame
+	map_script MAP_SCRIPT_ON_TRANSITION, RusturfTunnel_OnTransition
 	.byte 0
 
 RusturfTunnel_OnFrame:
 	map_script_2 VAR_RUSTURF_TUNNEL_STATE, 4, RusturfTunnel_EventScript_ClearTunnelScene
 	map_script_2 VAR_RUSTURF_TUNNEL_STATE, 5, RusturfTunnel_EventScript_ClearTunnelScene
 	.2byte 0
+
+RusturfTunnel_OnTransition::
+    call TobyCommon
+    call_if_set FLAG_TRAINER_TOBY_RUSTBORO_TUNNEL, TobyShow
+    end
 
 RusturfTunnel_EventScript_Wanda::
 	lock
@@ -125,6 +131,57 @@ RusturfTunnel_EventScript_WandasBoyfriendNotice::
 	applymovement LOCALID_RUSTURF_TUNNEL_WANDAS_BF, Common_Movement_Delay48
 	waitmovement 0
 	return
+RusturfTunnel_MovementToby::
+    reveal_trainer
+    face_down
+    emote_exclamation_mark
+    delay_16
+    step_end
+
+RusturfTunnel_EventScript_TobyTrigger::
+    lock
+    addobject LOCALID_RUSTURF_TUNNEL_TOBY
+    setspeaker SP_NAME_TOBY
+    playse SE_PIN
+    applymovement LOCALID_RUSTURF_TUNNEL_TOBY, RusturfTunnel_MovementToby
+    waitmovement 0
+    msgbox RusturfTunnel_Text_TobyIntro, MSGBOX_NPC
+    trainerbattle_no_intro TRAINER_TOBY_RUSTBORO_TUNNEL, RusturfTunnel_Text_TobyDefeat
+    setvar VAR_TEMP_A, 1
+RusturfTunnel_EventScript_TobyTalk::
+    lock
+    setspeaker SP_NAME_TOBY
+    msgbox RusturfTunnel_Text_TobyAfter, MSGBOX_NPC
+    release
+    end
+
+RusturfTunnel_Text_TobyIntro::
+    .string "Boo!\p"
+    .string "Did I scare you? I did jump out at\n"
+    .string "you in a cave, after all.\p"
+    .string "I was purposely easy to find this\n"
+    .string "time because this reward is really\l"
+    .string "important!\p"
+    .string "So get ready!$"
+
+RusturfTunnel_Text_TobyDefeat::
+    .string "GG!$"
+
+RusturfTunnel_Text_TobyAfter::
+    .string "I have unlocked the DEXNAV in your\n"
+    .string "POKENAV!\p"
+    .string "This will allow you to look for rare\n"
+    .string "POKEMON on a route more easily, as\l"
+    .string "well as search for specific POKEMON.\p"
+    .string "Battling the same POKEMON over and over\n"
+    .string "again will also make you encounter\l"
+    .string "POKEMON with higher stats, egg moves,\l"
+    .string "hidden abilities, or even POKEMON that\l"
+    .string "are shiny! So chaining has benefits!\p"
+    .string "I definitely recommend giving it a go!\n"
+    .string "And if POKEMON scare too easily, try\l"
+    .string "holding the A button to move slowly.\p"
+    .string "Have fun!$"
 
 RusturfTunnel_Movement_WandaExit1:
 	walk_right

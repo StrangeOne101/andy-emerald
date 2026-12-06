@@ -12,6 +12,8 @@ Route110_OnTransition:
 	call Common_EventScript_SetupRivalGfxId
 	call Common_EventScript_SetupRivalOnBikeGfxId
 	call_if_eq VAR_CYCLING_CHALLENGE_STATE, 1, Route110_EventScript_SaveCyclingMusic
+	call TobyCommon
+	call_if_set FLAG_TRAINER_TOBY_ROUTE_110, TobyShow
 	end
 
 Route110_EventScript_SaveCyclingMusic::
@@ -415,6 +417,50 @@ Route110_EventScript_MoveRival2::
 Route110_EventScript_MoveRival3::
 	setobjectxyperm LOCALID_ROUTE110_RIVAL_ON_BIKE, 35, 55
 	return
+
+Route110_EventScript_TobyTrigger::
+    lock
+    addobject LOCALID_ROUTE110_TOBY
+    setspeaker SP_NAME_TOBY
+    playse SE_PIN
+    applymovement LOCALID_ROUTE110_TOBY, Route110_EventScript_MovementToby
+    waitmovement 0
+    applymovement LOCALID_PLAYER, Common_Movement_FaceLeft
+    msgbox Route110_Text_TobyIntro, MSGBOX_NPC
+    trainerbattle_no_intro TRAINER_TOBY_ROUTE_110, Route110_Text_TobyDefeat
+    setspeaker SP_NAME_TOBY
+    msgbox Route110_Text_TobyAfter, MSGBOX_NPC
+    setvar VAR_TEMP_A, 1
+    setvar VAR_RARE_ENCOUNTER, SPECIES_GROWLITHE
+    release
+    end
+
+Route110_EventScript_TobyTalk::
+    lock
+    setspeaker SP_NAME_TOBY
+    msgbox Route110_Text_TobyAfter, MSGBOX_NPC
+    release
+    end
+
+Route110_EventScript_MovementToby::
+    reveal_trainer
+    face_left
+    emote_exclamation_mark
+    delay_16
+    step_end
+
+Route110_Text_TobyIntro::
+    .string "Kabooo! I hope you brought potions!\n"
+    .string "Hahahahahaha!$"
+
+Route110_Text_TobyDefeat::
+    .string "Not my doge!!!!!$"
+
+Route110_Text_TobyAfter::
+    .string "The reward this time around is…\n"
+    .string "The doge!\p"
+    .string "I've released a doge around here\n"
+    .string "for you to catch. Enjoy!$"
 
 Route110_Movement_RivalApproachPlayer1:
 	walk_down

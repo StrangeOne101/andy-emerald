@@ -8,6 +8,8 @@ SlateportCity_OnTransition:
 	call SlateportCity_EventScript_EnterSlateport
 	call_if_eq VAR_SLATEPORT_CITY_STATE, 3, SlateportCity_EventScript_MovePeopleForSternInterview
 	call_if_eq VAR_SLATEPORT_OUTSIDE_MUSEUM_STATE, 1, SlateportCity_EventScript_SetReadyForScottScene
+	call TobyCommon
+	call_if_set FLAG_TRAINER_TOBY_SLATEPORT_CITY, TobyShow
 	end
 
 SlateportCity_EventScript_EnterSlateport::
@@ -1016,6 +1018,58 @@ SlateportCity_EventScript_BerryCrushRankingsSign::
 	releaseall
 	end
 
+SlateportCity_EventScript_TobyTrigger::
+    lock
+    addobject LOCALID_SLATEPORT_CITY_TOBY
+    setspeaker SP_NAME_TOBY
+    playse SE_PIN
+    applymovement LOCALID_SLATEPORT_CITY_TOBY, SlateportCity_EventScript_MovementToby
+    waitmovement 0
+    applymovement LOCALID_PLAYER, Common_Movement_FaceLeft
+    msgbox SlateportCity_Text_TobyIntro, MSGBOX_NPC
+    trainerbattle_no_intro TRAINER_TOBY_SLATEPORT_CITY, SlateportCity_Text_TobyDefeat
+    setspeaker SP_NAME_TOBY
+    msgbox SlateportCity_Text_TobyAfter, MSGBOX_NPC
+    setvar VAR_TEMP_A, 1
+    release
+    end
+
+SlateportCity_EventScript_TobyTalk::
+    lock
+    setspeaker SP_NAME_TOBY
+    msgbox SlateportCity_Text_TobyAfter, MSGBOX_NPC
+    release
+    end
+
+SlateportCity_EventScript_MovementToby::
+    reveal_trainer
+    face_left
+    emote_exclamation_mark
+    delay_16
+    step_end
+
+SlateportCity_Text_TobyIntro::
+    .string "Bam! It is I, again!\n"
+    .string "Face me and my powerful Pokemon!$"
+
+SlateportCity_Text_TobyDefeat::
+    .string "How could this be!!!!!$"
+
+SlateportCity_Text_TobyAfter::
+    .string "The reward this time around is a\n"
+    .string "little funny…\p"
+    .string "I have hidden a Mewtwo in your house\n"
+    .string "in LITTLEROOT!\p"
+    .string "Yes. You got that right. I put a Mewtwo\n"
+    .string "in your house. You can catch it. For real.\l"
+    .string "Like, right now. Hahaha!\p"
+    .string "You just have to go all the way back to\n"
+    .string "LITTLEROOT for it if you want it. But it\l"
+    .string "can be caught and this isn't a joke!\p"
+    .string "It might just be slightly… hidden. Yeah.\n"
+    .string "But it is there! I promise!\p"
+    .string "Have fun finding it!$"
+
 SlateportCity_Text_EnergyGuruSellWhatYouNeed:
 	.string "I'm the ENERGY GURU! I'll go for it and\n"
 	.string "sell you what you need!$"
@@ -1123,7 +1177,7 @@ SlateportCity_Text_BossIsBrilliant:
 
 SlateportCity_Text_SkullGruntMarket:
 	.string "Oi! I am under orders not to let\n"
-	.string "anyone through! Including you, punk!"
+	.string "anyone through! Including you, punk!\p"
 	.string "So back off!$"
 
 SlateportCity_Text_WhatsNewSchemeIWonder:

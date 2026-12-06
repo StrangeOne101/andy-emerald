@@ -337,6 +337,7 @@ const u8 gText_RedShard[] = _("RED SHARD");
 const u8 gText_YellowShard[] = _("YELLOW SHARD");
 const u8 gText_BlueShard[] = _("BLUE SHARD");
 const u8 gText_GreenShard[] = _("GREEN SHARD");
+const u8 gText_TobyCheck[] = _("Check Hidden Tobys");
 
 static const struct MenuAction MultichoiceList_ShardsR[] =
 {
@@ -1414,6 +1415,7 @@ static const u8 *const sPCNameStrings[] =
     gText_SomeonesPC,
     gText_LanettesPC,
     gText_PlayersPC,
+    gText_TobyCheck,
     gText_LogOff,
 };
 

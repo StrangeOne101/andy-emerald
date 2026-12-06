@@ -83,6 +83,7 @@ LittlerootTown_BrendansHouse_1F_TalkToPlayerAboutMay:
 PlayersHouse_1F_EventScript_Dad::
 	lock
 	faceplayer
+	setspeaker SP_NAME_DAD
 	goto_if_eq VAR_LITTLEROOT_INTRO_STATE, 2, PlayersHouse_1F_EventScript_GiveBatteries @Give batteries
 	msgbox PlayerHouse_1F_DadNormal, MSGBOX_DEFAULT
 	release
@@ -157,6 +158,7 @@ PlayersHouse_1F_EventScript_GiveBatteries:
     msgbox PlayerHouse_1F_DadBatteries, MSGBOX_DEFAULT
     setspeaker NULL
     playfanfare MUS_OBTAIN_ITEM
+    setspeaker SP_NAME_DAD
     message PlayerHouse_1F_DadBatteries2
     waitfanfare
     setvar VAR_LITTLEROOT_INTRO_STATE, 3

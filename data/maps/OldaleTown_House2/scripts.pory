@@ -21,12 +21,7 @@ OldaleTown_House2_Text_YoullGoFurtherWithStrongPokemon:
 `
 
 script OdaleTown_OnTransition{
-    call_if_set(FLAG_TRAINER_TOBY_ODALE_TOWN, OdaleTown_ShowToby)
-}
-
-script OdaleTown_ShowToby {
-    addobject(LOCALID_ODALE_TOWN_TOBY)
-    setvar(VAR_TEMP_A, 1)
+    call_if_set(FLAG_TRAINER_TOBY_ODALE_TOWN, TobyShow)
 }
 
 script OldaleTown_EventScript_TobyEncounter {
@@ -40,17 +35,7 @@ script OldaleTown_EventScript_TobyEncounter {
     trainerbattle_no_intro(TRAINER_TOBY_ODALE_TOWN, OldaleTown_Text_TobyDefeat)
     setspeaker(SP_NAME_TOBY)
     msgbox(OldaleTown_Text_TobyEncounter2, MSGBOX_NPC)
-    givemon(SPECIES_SHELLOS_EAST, 7, ITEM_NONE, BALL_DIVE)
-    playfanfare(MUS_OBTAIN_ITEM)
-    if (var(VAR_RESULT) == MON_GIVEN_TO_PARTY) {
-        message("Shellos was added to your party!")
-    }
-    elif (var(VAR_RESULT) == MON_GIVEN_TO_PC) {
-        message("Shellos was sent to the PC Box!")
-    }
-    else {
-        message("Your party and PC are completely full!\n(Reload from save - its now broken).")
-    }
+    setvar(VAR_RARE_ENCOUNTER, SPECIES_MUDKIP)
     release
     end
 }
@@ -71,17 +56,17 @@ text OldaleTown_Text_TobyEncounter {
 
 text OldaleTown_Text_TobyEncounter2 {
     "Nice one! This route (well, town)'s reward:\n"
-    "My Shellos!\p"
-    "It originates in the Sinnoh region, and\p"
-    "has two forms - EAST and WEST. This is the\n"
-    "EAST form! Enjoy!"
+    "A Mudkip!\p"
+    "I have released the Mudkip into the grass\n"
+    "nearby, so if you look around for a bit,\l"
+    "you should find it!"
 }
 
 text OldaleTown_Text_TobyDefeat {
-    "Did you like the POK\eMON I just used?"
+    "MUD MUD MUD MUD MUD-- DEATH"
 }
 
 text OldaleTown_Text_TobyPostDefeat {
-    format("That Shellos is the only one in the game (so far). No where else has them, so take good care of it!")
+    format("Have you found the mudkip in the area yet? Make sure to check tall grass - it can't be found in the house.")
 }
 

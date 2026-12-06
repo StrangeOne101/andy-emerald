@@ -247,26 +247,30 @@ RustboroCity_Flat1_Text_YouSavedUs1:
     .string "You saved us! Thank you,\n"
     .string "thank you!\p"
     .string "How can we ever repay you?\p"
-    .string "Since you are so good at helping\n"
-    .string "people, why don't you try find\l"
-    .string "the person who dropped this?\p"
-    .string "A customer dropped it in the store.\n"
-    .string "It seems to be some kind of key!\p"
-    .string "Come grab it off me!$"
+    .string "Ever since one of our employees left\n"
+    .string "everything has just erupted into flames!\l"
+    .string "It's been awful!\p"
+    .string "Since you're here, could you do one more\n"
+    .string "huuuuuge favor for us?\p"
+    .string "A customer dropped this in the store.\n"
+    .string "It seems to be some kind of key! Could\l"
+    .string "you come grab it off me and locate who\l"
+    .string "it belongs to?$"
 
 RustboroCity_Flat1_Text_WrongPerson1OnFire:
     .string "Help us!$"
 
 RustboroCity_Flat1_Text_WrongPerson1:
-    .string "Wrong person.$"
+    .string "That isn't me.$"
 RustboroCity_Flat1_Text_WrongPerson2:
-    .string "Wrong person again.$"
+    .string "Also not me.$"
 RustboroCity_Flat1_Text_WrongPerson3:
     .string "Still the wrong person!$"
 RustboroCity_Flat1_Text_WrongPerson4:
     .string "How are you so bad at this?!$"
 RustboroCity_Flat1_Text_RightPerson:
-    .string "Finally! Here you go!$"
+    .string "Finally! Here, now go make yourself\n"
+    .string "useful!$"
 RustboroCity_Flat1_Text_RightPerson2:
     .string "Go on, then! Go find the key\n"
     .string "owner!$"

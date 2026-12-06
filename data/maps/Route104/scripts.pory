@@ -16,7 +16,8 @@ Route104_OnTransition:
 	call Common_EventScript_SetupRivalGfxId
 	call Route104_EventScript_TrySetRivalPos
 	call Route104_EventScript_ShowOrHideWhiteHerbFlorist
-	call_if_set FLAG_TRAINER_TOBY_ROUTE_104, Route104_ShowToby
+	call TobyCommon
+	call_if_set FLAG_TRAINER_TOBY_ROUTE_104, TobyShow
 	end
 
 Route104_EventScript_ShowOrHideWhiteHerbFlorist::
@@ -1095,11 +1096,6 @@ Route104_Text_BrendanPostBattle:
 	.string "Like MR. BRINEY, it's important to\n"
 	.string "become friends with your POKéMON.$"
 `
-
-script Route104_ShowToby {
-    addobject(LOCALID_ROUTE104_TOBY)
-    setvar(VAR_TEMP_A, 1)
-}
 
 script Route104_EventScript_TobyEncounter {
     lock

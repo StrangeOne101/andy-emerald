@@ -8,6 +8,8 @@ Route103_OnTransition::
 	hideobjectat LOCALID_ROUTE103_LATIAS, MAP_ROUTE103
 	call_if_unset FLAG_GOT_SECOND_STARTER, Route103_CheckShowBag
 	call Common_EventScript_SetupRivalGfxId
+	call TobyCommon
+	call_if_set FLAG_TRAINER_TOBY_ROUTE_103, TobyShow
 	end
 
 Route103_CheckShowBag::
@@ -324,6 +326,53 @@ Route103_EventScript_Isabelle::
 	trainerbattle_single TRAINER_ISABELLE, Route103_Text_IsabelleIntro, Route103_Text_IsabelleDefeated
 	msgbox Route103_Text_IsabellePostBattle, MSGBOX_AUTOCLOSE
 	end
+
+Route103_EventScript_TobyTrigger::
+    lock
+    addobject LOCALID_ROUTE103_TOBY
+    setspeaker SP_NAME_TOBY
+    playse SE_PIN
+    applymovement LOCALID_ROUTE103_TOBY, Route103_EventScript_MovementToby
+    waitmovement 0
+    applymovement LOCALID_PLAYER, Common_Movement_FaceLeft
+    msgbox Route103_Text_TobyIntro, MSGBOX_NPC
+    trainerbattle_no_intro TRAINER_TOBY_ROUTE_103, Route103_Text_TobyDefeat
+    setspeaker SP_NAME_TOBY
+    msgbox Route103_Text_TobyAfter, MSGBOX_NPC
+    setvar VAR_TEMP_A, 1
+    setspeaker 0
+    giveitem ITEM_GACHA_TICKET_BASIC, 5
+    release
+    end
+
+Route103_EventScript_TobyTalk::
+    lock
+    setspeaker SP_NAME_TOBY
+    msgbox Route103_Text_TobyAfter, MSGBOX_NPC
+    release
+    end
+
+Route103_EventScript_MovementToby::
+    reveal_trainer
+    face_right
+    emote_exclamation_mark
+    delay_16
+    step_end
+
+Route103_Text_TobyIntro::
+    .string "Kachow!! It is I - again!$"
+
+Route103_Text_TobyDefeat::
+    .string "Noooo! Mimikyu!!!!!$"
+
+Route103_Text_TobyAfter::
+    .string "The reward this time around is…\n"
+    .string "5 BASIC GACHA TICKETS!\p"
+    .string "If you don't know what these are for,\n"
+    .string "don't worry. They will come in use in\l"
+    .string "MAUVILLE CITY!\p"
+    .string "You will certainly appreciate them when\n"
+    .string "it's time to use them, don't worry!$"
 
 Route103_Text_MayRoute103Pokemon:
 	.string "So… I think I screwed up coming here.\l"

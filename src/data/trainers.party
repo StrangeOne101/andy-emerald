@@ -2580,7 +2580,7 @@ Double Battle: No
 Items: Full Restore
 AI: Check Bad Move
 
-Zigzagoon @ Nugget
+Bidoof @ Nugget
 Level: 7
 
 
@@ -4181,16 +4181,16 @@ IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 
 
 === TRAINER_EDWARD ===
-Name: Edward
-Class: Psychic
+Name: Markiplier
+Class: YOUTUBER
 Pic: Psychic M
 Gender: Male
 Music: Intense
 Double Battle: No
 AI: Check Bad Move
 
-Abra
-Level: 15
+Unown E
+Level: 16
 - Hidden Power
 
 
@@ -4953,7 +4953,7 @@ IVs: 12 HP / 12 Atk / 12 Def / 12 SpA / 12 SpD / 12 Spe
 - Reflect
 - Bulk Up
 
-Iron Hands @ Sitrus Berry
+Steve @ Sitrus Berry
 Level: 21
 IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
 - Arm Thrust
@@ -5506,12 +5506,8 @@ Level: 23
 - Thunder Shock
 - Thunder Fang
 
-Hatterene @ Sitrus Berry
+Herdier @ Sitrus Berry
 Level: 22
-- Confusion
-- Disarming Voice
-- Psycho Cut
-- Psybeam
 
 
 === TRAINER_RL_JOSH ===
@@ -6338,7 +6334,7 @@ AI: Check Bad Move
 Zigzagoon
 Level: 14
 
-Zigzagoon
+Bidoof
 Level: 16
 
 
@@ -6354,7 +6350,7 @@ AI: Check Bad Move
 Zigzagoon
 Level: 4
 
-Taillow
+Bidoof
 Level: 3
 
 
@@ -6506,7 +6502,7 @@ Level: 10
 Tentacool
 Level: 7
 
-Magikarp
+Staryu
 Level: 10
 
 
@@ -6519,7 +6515,7 @@ Music: Hiker
 Double Battle: No
 AI: Check Bad Move
 
-Tentacool
+Seaking
 Level: 11
 IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
 
@@ -6726,7 +6722,7 @@ Level: 35
 
 
 === TRAINER_JACOB ===
-Name: NPC Jacob
+Name: Daniel S
 Class: Triathlete
 Pic: Cycling Triathlete M
 Gender: Male
@@ -6734,21 +6730,13 @@ Music: Male
 Double Battle: No
 AI: Check Bad Move
 
-Voltorb
-Level: 6
-IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
-
-Voltorb
-Level: 6
-IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
-
-Magnemite
+Tyranitar
 Level: 14
-IVs: 24 HP / 24 Atk / 24 Def / 24 SpA / 24 SpD / 24 Spe
+IVs: 2 HP / 2 Atk / 2 Def / 2 SpA / 2 SpD / 2 Spe
 
 
 === TRAINER_ANTHONY ===
-Name: NPC Anthoy
+Name: Craig
 Class: Triathlete
 Pic: Cycling Triathlete M
 Gender: Male
@@ -6756,15 +6744,12 @@ Music: Male
 Double Battle: No
 AI: Check Bad Move
 
-Magnemite
-Level: 14
-
-Magnemite
-Level: 14
+Raichu
+Level: 16
 
 
 === TRAINER_BENJAMIN_1 ===
-Name: NPC Benjy
+Name: Kelly S
 Class: Triathlete
 Pic: Cycling Triathlete M
 Gender: Male
@@ -6772,7 +6757,7 @@ Music: Male
 Double Battle: No
 AI: Check Bad Move
 
-Magnemite
+Delibird
 Level: 16
 
 
@@ -6833,7 +6818,7 @@ IVs: 4 HP / 4 Atk / 4 Def / 4 SpA / 4 SpD / 4 Spe
 
 
 === TRAINER_ABIGAIL_1 ===
-Name: NPC Abigal
+Name: Abigail
 Class: Triathlete
 Pic: Cycling Triathlete F
 Gender: Female
@@ -6841,12 +6826,12 @@ Music: Female
 Double Battle: No
 AI: Check Bad Move
 
-Magnemite
+Furfrou
 Level: 16
 
 
 === TRAINER_JASMINE ===
-Name: NPC Jasmin
+Name: Rebekah
 Class: Triathlete
 Pic: Cycling Triathlete F
 Gender: Female
@@ -6854,16 +6839,13 @@ Music: Female
 Double Battle: No
 AI: Check Bad Move
 
-Magnemite
+Porygon
 Level: 14
 IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
 
-Magnemite
+Porygon2
 Level: 14
 IVs: 9 HP / 9 Atk / 9 Def / 9 SpA / 9 SpD / 9 Spe
-
-Voltorb
-Level: 6
 
 
 === TRAINER_ABIGAIL_2 ===
@@ -9722,7 +9704,7 @@ Music: Male
 Double Battle: No
 AI: Check Bad Move
 
-Whismur
+Clefairy
 Level: 11
 
 Zigzagoon
@@ -9731,7 +9713,7 @@ Level: 11
 Aron
 Level: 11
 
-Poochyena
+Bidoof
 Level: 11
 
 Taillow
@@ -9926,13 +9908,13 @@ AI: Check Bad Move
 Wingull
 Level: 11
 
-Shroomish
+Venonat
 Level: 11
 
 Marill
 Level: 11
 
-Roselia
+Bonsly
 Level: 11
 
 Skitty
@@ -11106,13 +11088,7 @@ Music: Male
 Double Battle: No
 AI: Check Bad Move
 
-Wurmple
-Level: 3
-
-Weedle
-Level: 3
-
-Caterpie
+Kakuna
 Level: 3
 
 Spinarak
@@ -11128,7 +11104,7 @@ Music: Male
 Double Battle: No
 AI: Check Bad Move
 
-Wurmple
+Butterfree
 Level: 8
 IVs: 6 HP / 6 Atk / 6 Def / 6 SpA / 6 SpD / 6 Spe
 
@@ -11373,7 +11349,7 @@ Music: Hiker
 Double Battle: No
 AI: Check Bad Move
 
-Geodude
+Diglett
 Level: 8
 
 
@@ -11417,7 +11393,7 @@ Music: Hiker
 Double Battle: No
 AI: Check Bad Move
 
-Pelipper
+Goldeen
 Level: 10
 - Gust
 - Growl
@@ -12649,10 +12625,10 @@ Double Battle: No
 Items: Full Restore
 AI: Check Bad Move
 
-Lotad
+Psyduck
 Level: 8
 
-Zigzagoon @ Nugget
+Bidoof @ Nugget
 Level: 8
 
 
@@ -13539,7 +13515,7 @@ AI: Check Bad Move
 Geodude
 Level: 8
 
-Geodude
+Diglett
 Level: 8
 
 
@@ -13552,7 +13528,7 @@ Music: Male
 Double Battle: No
 AI: Check Bad Move
 
-Shroomish
+Farfetchd
 Level: 8
 
 Lotad
@@ -16755,10 +16731,10 @@ Music: Intense
 Double Battle: No
 AI: Basic Trainer / Check Bad Move
 
-Beldum
+uk
 Level: 13
 
-Lucario
+kabuto
 Level: 13
 
 Gardevoir
@@ -16821,7 +16797,7 @@ Music: Intense
 Double Battle: No
 AI: Check Bad Move
 
-Shellos West
+Mudkip
 Level: 7
 
 === TRAINER_TOBY_ROUTE_104 ===
@@ -17063,3 +17039,147 @@ Level: 18
 Magneton
 Level: 18
 
+=== TRAINER_TOBY_RUSTBORO_TUNNEL ===
+Name: Toby
+Class: Toby
+Pic: toby
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Check Bad Move
+
+Rockruff Own Tempo
+Level: 18
+
+Lycanroc
+Level: 19
+- Rock Throw
+- Bite
+- Rock Tomb
+- Accelerock
+
+Lycanroc Dusk
+Level: 20
+- Rock Throw
+- Sucker Punch
+- Crush Claw
+- Accelerock
+
+
+=== TRAINER_TOBY_ROUTE_110 ===
+Name: Toby
+Class: Toby
+Pic: toby
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Check Bad Move
+
+Growlithe
+Level: 24
+
+=== TRAINER_TOBY_4 ===
+Name: Toby
+Class: Toby
+Pic: toby
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Check Bad Move
+
+Krabby
+Level: 25
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+
+Gastly
+Level: 25
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+
+Steve
+Level: 25
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+
+Nosepass
+Level: 25
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+
+Mimikyu
+Level: 28
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+
+Clodsire
+Level: 28
+IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
+
+
+=== TRAINER_TOBY_ROUTE_103 ===
+Name: Toby
+Class: Toby
+Pic: toby
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Check Bad Move
+
+Mimikyu
+Level: 16
+
+=== TRAINER_TOBY_SLATEPORT_CITY ===
+Name: Toby
+Class: Toby
+Pic: toby
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Check Bad Move
+
+Mew
+Level: 20
+- Transform
+- Fake Out
+- Disable
+
+=== TRAINER_TOBY_ROUTE_117 ===
+Name: Toby
+Class: Toby
+Pic: toby
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Check Bad Move
+
+Torchic
+Level: 15
+
+=== TRAINER_TOBY_VERDANTURF_TOWN ===
+Name: Toby
+Class: Toby
+Pic: toby
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Check Bad Move
+
+Moltres
+Level: 25
+
+Articuno
+Level: 25
+
+=== TRAINER_TOBY_MAUVILLE_CITY ===
+Name: Toby
+Class: Toby
+Pic: toby
+Gender: Male
+Music: Intense
+Double Battle: No
+AI: Check Bad Move
+
+Golduck
+Level: 25
+
+Psyduck
+Level: 25
+
+Lopunny
+Level: 25

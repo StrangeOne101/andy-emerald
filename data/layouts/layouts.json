@@ -983,8 +983,8 @@
     {
       "id": "LAYOUT_MAUVILLE_CITY_BIKE_SHOP",
       "name": "MauvilleCity_BikeShop_Layout",
-      "width": 12,
-      "height": 9,
+      "width": 18,
+      "height": 18,
       "primary_tileset": "gTileset_General",
       "secondary_tileset": "gTileset_BikeShop",
       "border_filepath": "data/layouts/MauvilleCity_BikeShop/border.bin",
