@@ -184,7 +184,6 @@ MauvilleCity_EventScript_Scott::
 	release
 	end
 
-
 MauvilleCity_Text_ScottYouDidntHoldBack:
 	.string "I got kicked out of the GAMECORNER…\n"
 	.string "I was so close to winning! I know it!\p"
@@ -239,9 +238,8 @@ MauvilleCity_Text_AllSortsOfPeopleComeThrough:
 	.string "to kill myself.$"
 
 MauvilleCity_Text_RydelVeryGenerous:
-	.string "Have you been to RYDEL'S CYCLES yet?\p"
-	.string "RYDEL, the owner, is a very generous\n"
-	.string "man.$"
+	.string "HELP! A MAN IS ATTACKING ME!!!\n"
+	.string "A MAN!!!!!!!!!$"
 
 MauvilleCity_Text_PokemonCanJumpYouOnBike:
 	.string "You don't have a bike?\n"

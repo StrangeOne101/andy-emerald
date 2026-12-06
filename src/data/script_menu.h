@@ -598,23 +598,32 @@ static const struct MenuAction MultichoiceList_FrontierGamblerBet[] =
 
 static const struct MenuAction MultichoiceList_UnusedSSTidal1[] =
 {
-    {gText_SouthernIsland},
-    {gText_BirthIsland},
-    {gText_Exit},
+    {COMPOUND_STRING("RARE CANDY{CLEAR_TO 72}{FONT_SMALL}4,000 COINS")},
+    {COMPOUND_STRING("SUN STONE{CLEAR_TO 72}{FONT_SMALL}2,000 COINS")},
+    {COMPOUND_STRING("MOON STONE{CLEAR_TO 72}{FONT_SMALL}2,000 COINS")},
+    {COMPOUND_STRING("CHOICE BAND{CLEAR_TO 72}{FONT_SMALL}4,500 COINS")},
+    {COMPOUND_STRING("BRIGHT POWDER{CLEAR_TO 72}{FONT_SMALL}4,500 COINS")},
+    {gText_Exit}
 };
+
+
 
 static const struct MenuAction MultichoiceList_UnusedSSTidal2[] =
 {
-    {gText_SouthernIsland},
-    {gText_FarawayIsland},
-    {gText_Exit},
+    {COMPOUND_STRING("FIRE STONE{CLEAR_TO 72}{FONT_SMALL}2,000 COINS")},
+    {COMPOUND_STRING("THUNDER STONE{CLEAR_TO 72}{FONT_SMALL}2,000 COINS")},
+    {COMPOUND_STRING("WATER STONE{CLEAR_TO 72}{FONT_SMALL}2,000 COINS")},
+    {COMPOUND_STRING("LEAF STONE{CLEAR_TO 72}{FONT_SMALL}2,000 COINS")},
+    {COMPOUND_STRING("ICE STONE{CLEAR_TO 72}{FONT_SMALL}2,000 COINS")},
+    {gText_Exit}
 };
 
 static const struct MenuAction MultichoiceList_UnusedSSTidal3[] =
 {
-    {gText_BirthIsland},
-    {gText_FarawayIsland},
-    {gText_Exit},
+    {COMPOUND_STRING("x50 BASIC TIER")},
+    {COMPOUND_STRING("x25 GREAT TIER")},
+    {COMPOUND_STRING("x10 ULTRA TIER")},
+    {COMPOUND_STRING("x3  MASTER TIER")},
 };
 
 static const struct MenuAction MultichoiceList_UnusedSSTidal4[] =
@@ -1275,9 +1284,9 @@ static const struct MultichoiceListStruct sMultichoiceLists[] =
     [MULTI_FORCED_START_MENU]          = MULTICHOICE(MultichoiceList_ForcedStartMenu),
     [MULTI_FRONTIER_GAMBLER_BET]       = MULTICHOICE(MultichoiceList_FrontierGamblerBet),
     [MULTI_TENT]                       = MULTICHOICE(MultichoiceList_Tent),
-    [MULTI_UNUSED_SSTIDAL_1]           = MULTICHOICE(MultichoiceList_UnusedSSTidal1),
-    [MULTI_UNUSED_SSTIDAL_2]           = MULTICHOICE(MultichoiceList_UnusedSSTidal2),
-    [MULTI_UNUSED_SSTIDAL_3]           = MULTICHOICE(MultichoiceList_UnusedSSTidal3),
+    [MULTI_GAMECORNER_NEW]             = MULTICHOICE(MultichoiceList_UnusedSSTidal1),
+    [MULTI_GAMECORNER_NEW2]            = MULTICHOICE(MultichoiceList_UnusedSSTidal2),
+    [MULTI_FINAL_REWARD]               = MULTICHOICE(MultichoiceList_UnusedSSTidal3),
     [MULTI_UNUSED_SSTIDAL_4]           = MULTICHOICE(MultichoiceList_UnusedSSTidal4),
     [MULTI_FOSSIL]                     = MULTICHOICE(MultichoiceList_Fossil),
     [MULTI_YESNO]                      = MULTICHOICE(MultichoiceList_YesNo),

@@ -14,6 +14,18 @@ const u16 gMonShinyPalette_BMO[] = INCGFX_U16("graphics/pokemon/bmo/shiny.pal", 
 const u32 gMonFrontPic_Granite[] = INCGFX_U32("graphics/misc/granite.png", ".4bpp.smol");
 const u16 gMonPalette_Granite[] = INCGFX_U16("graphics/misc/granite.pal", ".gbapal");
 
+const u32 gMonFrontPic_Steve[] = INCGFX_U32("graphics/pokemon/steve/front.png", ".4bpp.smol");
+const u16 gMonPalette_Steve[] = INCGFX_U16("graphics/pokemon/steve/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_Steve[] = INCGFX_U16("graphics/pokemon/steve/shiny.pal", ".gbapal");
+
+const u32 gMonFrontPic_UK[] = INCGFX_U32("graphics/pokemon/unitedkingdom/front.png", ".4bpp.smol");
+const u16 gMonPalette_UK[] = INCGFX_U16("graphics/pokemon/unitedkingdom/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_UK[] = INCGFX_U16("graphics/pokemon/unitedkingdom/shiny.pal", ".gbapal");
+
+const u32 gMonFrontPic_Iran[] = INCGFX_U32("graphics/pokemon/iran/front.png", ".4bpp.smol");
+const u16 gMonPalette_Iran[] = INCGFX_U16("graphics/pokemon/iran/normal.pal", ".gbapal");
+const u16 gMonShinyPalette_Iran[] = INCGFX_U16("graphics/pokemon/iran/shiny.pal", ".gbapal");
+
 const u32 gMonFrontPic_CircledQuestionMark[] = INCGFX_U32("graphics/pokemon/question_mark/circled/anim_front.png", ".4bpp.smol");
 const u32 gMonBackPic_CircledQuestionMark[] = INCGFX_U32("graphics/pokemon/question_mark/circled/back.png", ".4bpp.smol");
 const u16 gMonPalette_CircledQuestionMark[] = INCGFX_U16("graphics/pokemon/question_mark/circled/normal.pal", ".gbapal");

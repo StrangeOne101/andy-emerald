@@ -1795,6 +1795,15 @@ extern const u16 gItemIconPalette_TwiceSpicedRadish[];
 extern const u32 gItemIcon_ReturnToFieldArrow[];
 extern const u16 gItemIconPalette_ReturnToFieldArrow[];
 
+extern const u32 gItemIcon_GachaTicketBasic[];
+extern const u16 gItemIconPalette_GachaTicketBasic[];
+extern const u32 gItemIcon_GachaTicketGreat[];
+extern const u16 gItemIconPalette_GachaTicketGreat[];
+extern const u32 gItemIcon_GachaTicketUltra[];
+extern const u16 gItemIconPalette_GachaTicketUltra[];
+extern const u32 gItemIcon_GachaTicketMaster[];
+extern const u16 gItemIconPalette_GachaTicketMaster[];
+
 //menu graphics
 extern const u16 gMenuInfoElements1_Pal[16];
 extern const u16 gMenuInfoElements2_Pal[16];

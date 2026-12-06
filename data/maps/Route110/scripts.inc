@@ -35,7 +35,11 @@ Route110_EventScript_CyclingGirl1::
 	msgbox Route110_Text_HairStreamsBehindMe, MSGBOX_NPC
 	end
 
+SP_NAME_ISAAC:
+    .string "Isaac S$"
+
 Route110_EventScript_CyclingGuy1::
+    setspeaker SP_NAME_ISAAC
 	msgbox Route110_Text_YouGotBikeFromRydel, MSGBOX_NPC
 	end
 
@@ -47,7 +51,11 @@ Route110_EventScript_OldWoman::
 	msgbox Route110_Text_WalkOnTheLowRoad, MSGBOX_NPC
 	end
 
+SP_NAME_PHILLIP:
+    .string "Phillip$"
+
 Route110_EventScript_CyclingGuy2::
+    setspeaker SP_NAME_PHILLIP
 	msgbox Route110_Text_BikeTechniques, MSGBOX_NPC
 	end
 
@@ -462,31 +470,31 @@ Route110_EventScript_BirchStatue::
     end
 
 Route110_Text_MayLetsBattle:
-	.string "Hi, {PLAYER}{KUN}, long time no see!\p"
-	.string "While I was searching for other\n"
-	.string "POKéMON, my POKéMON grew stronger.\p"
-	.string "So…\n"
-	.string "How about a little battle?$"
+	.string "Hi, {PLAYER}{KUN}, what are you doing\n"
+	.string "here?\p"
+	.string "{LQ}What am I doing here?{RQ} I've\n"
+	.string "always been here?\p"
+	.string "I'm on my bike! Brmm brmm!!!!\p"
+	.string "You don't have a bike? That sucks.\n"
+	.string "You should get one!\p"
+	.string "Oh, a POKEMON! I MUST BATTLE IT!!!!!$"
 
 Route110_Text_MayDefeated:
-	.string "Yikes!\n"
+	.string "Wow!\n"
 	.string "You're better than I expected!$"
 
 Route110_Text_MayTakeThis:
-	.string "{PLAYER}{KUN}, you've been busy\n"
-	.string "training, too, haven't you?\p"
-	.string "I think you deserve a reward!\n"
-	.string "This is from me!$"
+	.string "{PLAYER}{KUN}, since fate brought us\n"
+	.string "together here… Have this!$"
 
 Route110_Text_MayExplainItemfinder:
 	.string "That's an ITEMFINDER.\n"
 	.string "I stole it from some dude!\p"
 	.string "If there is an item that's\n"
 	.string "not visible, it emits a sound.\p"
-	.string "Okay, {PLAYER}{KUN}, let's meet again!\p"
-	.string "I know it's a little silly coming from\n"
-	.string "me, but I think you should train a lot\l"
-	.string "harder for the next time.$"
+	.string "Also, your POKEMON kinda suck!\n"
+	.string "Get some new ones or something!\p"
+	.string "Bye!!!$"
 
 Route110_Text_RideBikeAtFullSpeed:
 	.string "That old dude is a fucking\n"
@@ -498,29 +506,18 @@ Route110_Text_HairStreamsBehindMe:
 	.string "I grew my hair out just for that.$"
 
 Route110_Text_YouGotBikeFromRydel:
-	.string "Oh, hey, you got that BIKE from RYDEL!\p"
-	.string "Oh, it's glaringly obvious.\n"
-	.string "It says right on your bike…\p"
-	.string "RYDEL, RYDEL, RYDEL, RYDEL, RYDEL,\n"
-	.string "RYDEL, RYDEL, RYDEL, RYDEL, RYDEL,\p"
-	.string "RYDEL, RYDEL, RYDEL, RYDEL, RYDEL,\n"
-	.string "RYDEL, RYDEL, RYDEL, RYDEL, RYDEL,\p"
-	.string "RYDEL, RYDEL, RYDEL, RYDEL, RYDEL,\n"
-	.string "RYDEL, RYDEL, RYDEL, RYDEL, RYDEL,\p"
-	.string "RYDEL, RYDEL, RYDEL, RYDEL, RYDEL,\n"
-	.string "RYDEL, RYDEL, RYDEL, RYDEL, RYDEL,\p"
-	.string "RYDEL, RYDEL, RYDEL, RYDEL, RYDEL…\n"
-	.string "That name's everywhere.\p"
-	.string "You should ride it around all over\n"
-	.string "the place--it's good advertising!$"
+	.string "I want to visit the snow again!$"
 
 Route110_Text_TwoRoads:
 	.string "Years ago, my wife spent so much\n"
-	.string "time biking that it affected out\l"
+	.string "time biking that it affected our\l"
 	.string "marriage.\p"
 	.string "So I paid some kid to push her\n"
 	.string "off her bike! Hahahaha!\p"
-	.string "Only cost me like $5, too!$"
+	.string "She broke her hip and hasn't biked\n"
+	.string "since! It's been absolutely divine!\p"
+	.string "Only cost me like ¥50, too!\p"
+	.string "Hahahahahaha!$"
 
 Route110_Text_WalkOnTheLowRoad:
 	.string "Last time I took the bike road, I\n"
@@ -529,10 +526,10 @@ Route110_Text_WalkOnTheLowRoad:
 	.string "remember the little shit that did it!$"
 
 Route110_Text_BikeTechniques:
-	.string "Learning techniques will make BIKE\n"
-	.string "riding even more fun.\p"
-	.string "There are some places that you can\n"
-	.string "reach only by using a BIKE technique.$"
+	.string "I ride my bike everyday. It's clean\n"
+	.string "and doesn't create pollution. My whole\l"
+	.string "family does this, too.\p"
+	.string "Why don't you bike everywhere?$"
 
 Route110_Text_WhichShouldIChoose:
 	.string "Who put the creepy statue there?\p"

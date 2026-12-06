@@ -215,8 +215,8 @@ static const u16 Derby_Race_Pal[] = INCGFX_U16("graphics/derby/racetrack_bg.pal"
 // Betting Menu Pokemon Sprites and Palettes
 
 static const u32 PonytaGFX[] = INCGFX_U32("graphics/pokemon/ponyta/anim_front.png", ".4bpp.smol");
-static const u16 PonytaNormalPAL[] = INCGFX_U16("graphics/pokemon/ponyta/normal.pal", ".gbapal");
-static const u16 PonytaShinyPAL[] = INCGFX_U16("graphics/pokemon/ponyta/shiny.pal", ".gbapal");
+static const u16 PonytaNormalPAL[] = INCGFX_U16("graphics/pokemon/ponyta/derby.pal", ".gbapal");
+static const u16 PonytaShinyPAL[] = INCGFX_U16("graphics/pokemon/ponyta/derby_shiny.pal", ".gbapal");
 
 static const u32 RapidashGFX[] = INCGFX_U32("graphics/pokemon/rapidash/anim_front.png", ".4bpp.smol");
 static const u16 RapidashNormalPAL[] = INCGFX_U16("graphics/pokemon/rapidash/normal.pal", ".gbapal");

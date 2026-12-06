@@ -25,27 +25,25 @@ MoveTutor_Text_SwaggerTaught:
 	.string "on without the swagger.$"
 
 MoveTutor_Text_RolloutTeach:
-	.string "Did you know that you can go from\n"
-	.string "here a long way in that direction\l"
-	.string "without changing direction?\p"
-	.string "I might even be able to roll\n"
-	.string "that way.\p"
-	.string "Do you think your POKéMON will\n"
+	.string "I'm so fat, I roll everywhere!\n"
+	.string "Do you think your POKéMON will\l"
 	.string "want to roll, too?\p"
 	.string "I can teach one the move ROLLOUT\n"
 	.string "if you'd like.$"
 
 MoveTutor_Text_RolloutDeclined:
-	.string "You don't need to be shy about it.\n"
-	.string "Let's roll!$"
+	.string "Is it cause I'm fat? Is that why?$"
 
 MoveTutor_Text_RolloutWhichMon:
-	.string "Ehehe, sure thing! It'd be great if\n"
-	.string "the POKéMON looked like me.$"
+	.string "LET'S ROLL!!!$"
 
 MoveTutor_Text_RolloutTaught:
-	.string "Rolling around in the grass makes me\n"
-	.string "happy. Come on, let's roll!$"
+	.string "Great rolling!\p"
+	.string "…\p"
+	.string "…\p"
+	.string "…\p"
+	.string "My mother says I was a SNORLAX\n"
+	.string "in my previous life…$"
 
 MoveTutor_Text_FuryCutterTeach:
 	.string "There's a move that gets stronger\n"

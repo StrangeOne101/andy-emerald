@@ -988,39 +988,34 @@ Route109_Text_ElijahPostBattle:
 	.string "I guess I'll head for SLATEPORT.$"
 
 Route110_Text_JacobIntro:
-	.string "Whoa! Watch it!\n"
-	.string "I guess you're not used to BIKE racing.$"
+	.string "Japan has some awesome POKEMON!$\n"
 
 Route110_Text_JacobDefeated:
-	.string "Whoa!\n"
-	.string "My brakes failed!$"
+	.string "Not awesome enough, apparently!$"
 
 Route110_Text_JacobPostBattle:
-	.string "Flat tires and brake problems can\n"
-	.string "cause serious injury!\l"
-	.string "Inspect your BIKE for problems!$"
+	.string "Have you been to Japan?$"
 
 Route110_Text_AnthonyIntro:
-	.string "Yo, you!\n"
-	.string "Can you keep up with my speed?$"
+	.string "Did you see Hannah fall down there?!\n"
+	.string "Hope she's okay.$"
 
 Route110_Text_AnthonyDefeated:
-	.string "Crash and burn!$"
+	.string "Glad she can count on you!$"
 
 Route110_Text_AnthonyPostBattle:
-	.string "Speed alone won't let me win at POKéMON.\n"
-	.string "I need to reconsider this…$"
+	.string "I haven't been on a bike in a while.$"
 
 Route110_Text_BenjaminIntro:
-	.string "Don't panic if your BIKE's going fast!$"
+	.string "I caught this in the mountains while\n"
+	.string "skiing!$"
 
 Route110_Text_BenjaminDefeated:
-	.string "I shouldn't panic during POKéMON\n"
-	.string "battles…$"
+	.string "I wonder if someone dumped it there…$"
 
 Route110_Text_BenjaminPostBattle:
-	.string "There's no need to panic or stress.\n"
-	.string "Take it easy. There's plenty of time.$"
+	.string "You should visit Japan sometime too!\n"
+	.string "Their ski fields are amazing!$"
 
 Route110_Text_BenjaminRegister:
 	.string "I'll keep chugging on without stressing.\n"
@@ -1066,27 +1061,26 @@ Route110_Text_AbigailRematchPostBattle:
 	.string "I'm sorry if I held you up!$"
 
 Route110_Text_JasmineIntro:
-	.string "I've been riding without stopping.\n"
-	.string "My thighs are like rocks!$"
+	.string "I think my computer has a virus…$"
 
 Route110_Text_JasmineDefeated:
-	.string "I'm worried about muscle cramps…$"
+	.string "Do I have enough RAM?$"
 
 Route110_Text_JasminePostBattle:
-	.string "Oh, you have some GYM BADGES?\n"
-	.string "No wonder you're so strong!$"
+	.string "Maybe I should buy a new computer\n"
+	.string "to play more Roller Coaster Tycoon.$"
 
 Route110_Text_EdwardIntro:
-	.string "I have foreseen your intentions!\n"
-	.string "I cannot possibly lose!$"
+	.string "Hello everyone! My name is\n"
+	.string "Markiplier!\p"
+	.string "And today, we are doing a POKEMON\n"
+	.string "battle!$"
 
 Route110_Text_EdwardDefeated:
-	.string "I failed to prophesize my own demise!$"
+	.string "NOOOOOOOOOOO!!!!!!!$"
 
 Route110_Text_EdwardPostBattle:
-	.string "I see your future…\p"
-	.string "Hmm…\n"
-	.string "I see a shining light…$"
+	.string "EEEEEEEEEEEEEEEE!!!!$"
 
 Route110_Text_JaclynIntro:
 	.string "Ahahahaha!\n"
@@ -1178,7 +1172,7 @@ Route110_Text_TimmyPostBattle:
 
 Route110_Text_AlyssaIntro:
 	.string "Some car hit me off the road!\n"
-	.string "Luckily my bike is still okay this\n"
+	.string "Luckily my bike is still okay this\l"
 	.string "time.$"
 
 Route110_Text_AlyssaDefeated:

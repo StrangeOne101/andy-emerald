@@ -157,6 +157,63 @@ Route117_EventScript_Aisha::
 	msgbox Route117_Text_AishaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
+Route117_EventScript_Morpeko::
+	lock
+	faceplayer
+	waitse
+	playmoncry SPECIES_MORPEKO, CRY_MODE_NORMAL
+	msgbox Route117_Text_Morpeko, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end
+	
+Route117_EventScript_TobyTrigger::
+    lock
+    addobject LOCALID_ROUTE117_TOBY
+    setspeaker SP_NAME_TOBY
+    playse SE_PIN
+    applymovement LOCALID_ROUTE117_TOBY, Route117_EventScript_MovementToby
+    waitmovement 0
+    applymovement LOCALID_PLAYER, Common_Movement_FaceLeft
+    msgbox Route117_Text_TobyIntro, MSGBOX_NPC
+    trainerbattle_no_intro TRAINER_TOBY_ROUTE_117, Route117_Text_TobyDefeat
+    setspeaker SP_NAME_TOBY
+    msgbox Route117_Text_TobyAfter, MSGBOX_NPC
+    setvar VAR_TEMP_A, 1
+    setvar VAR_RARE_ENCOUNTER, SPECIES_TORCHIC
+    release
+    end
+
+Route117_EventScript_TobyTalk::
+    lock
+    setspeaker SP_NAME_TOBY
+    msgbox Route117_Text_TobyAfter, MSGBOX_NPC
+    release
+    end
+
+Route117_EventScript_MovementToby::
+    reveal_trainer
+    face_left
+    emote_exclamation_mark
+    delay_16
+    step_end
+
+Route117_Text_TobyIntro::
+    .string "Gotcha! Hahaha! Now you have to get\n"
+    .string "through me to get to the item!$"
+
+Route117_Text_TobyDefeat::
+    .string "I was going easy on you...$"
+
+Route117_Text_TobyAfter::
+    .string "The reward this time around is…\n"
+    .string "The torchic!\p"
+    .string "I've released it in the grass around\n"
+    .string "here like usual.\p"
+    .string "Have you found all the other HOENN\n"
+    .string "starters yet? There is a hidden me\l"
+    .string "for each one!$"
+
 Route117_Text_DayCarePokemonHadNewMove:
 	.string "I left my POKéMON at the DAY CARE.\p"
 	.string "When I got it back, it had a new move\n"
@@ -173,7 +230,7 @@ Route117_Text_AirIsTastyHere:
 
 Route117_Text_RouteSignVerdanturf:
 	.string "ROUTE 117\n"
-	.string "{LEFT_ARROW} VERDANTURF TOWN$"
+	.string "{LEFT_ARROW} BASIC BITCH TOWN$"
 
 Route117_Text_RouteSignMauville:
 	.string "ROUTE 117\n"
@@ -182,3 +239,6 @@ Route117_Text_RouteSignMauville:
 Route117_Text_DayCareSign:
 	.string "POKéMON DAY CARE\n"
 	.string "“Let us raise your POKéMON.”$"
+
+Route117_Text_Morpeko::
+    .string "Morrrr!$"

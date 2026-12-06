@@ -18,6 +18,7 @@ MauvilleCity_GameCorner_MapScripts::
 	.set THUNDERSTONE_COINS, 2000
 	.set WATERSTONE_COINS, 2000
 	.set LEAFSTONE_COINS, 2000
+	.set ICESTONE_COINS, 2000
 	.set CHOICEBAND_COINS, 4500
 	.set BRIGHTPOWDER_COINS, 4500
 
@@ -391,10 +392,13 @@ MauvilleCity_GameCorner_EventScript_Toby::
     end
 
 MauvilleCity_GameCorner_EventScript_TobyExplainFreeCoins::
+    setspeaker SP_NAME_TOBY
     msgbox MauvilleCity_GameCorner_Text_TobyExplainIntro, MSGBOX_DEFAULT
     closemessage
+    setspeaker SP_NAME_TOBY
     msgbox MauvilleCity_GameCorner_Text_TobyExplain, MSGBOX_DEFAULT
     closemessage
+    setspeaker SP_NAME_TOBY
     msgbox MauvilleCity_GameCorner_Text_TobyExplainDeal, MSGBOX_DEFAULT
     closemessage
     setflag FLAG_TEMP_C
@@ -403,18 +407,21 @@ MauvilleCity_GameCorner_EventScript_TobyExplainFreeCoins::
     end
 
 MauvilleCity_GameCorner_EventScript_TobyExplainFreeCoinsPost:
+    setspeaker SP_NAME_TOBY
     msgbox MauvilleCity_GameCorner_Text_TobyExplainPost, MSGBOX_DEFAULT
     release
     end
 MauvilleCity_GameCorner_EventScript_TobyPostCoins::
     msgbox MauvilleCity_GameCorner_Text_TobyAlreadyGotCoins, MSGBOX_DEFAULT
     closemessage
+    setspeaker SP_NAME_TOBY
     msgbox MauvilleCity_GameCorner_Text_TobyExplainAgainQuestion, MSGBOX_YESNO
     goto_if_eq VAR_RESULT, YES, MauvilleCity_GameCorner_EventScript_TobyExplainGachaAgain
     release
     end
 
 MauvilleCity_GameCorner_EventScript_TobyExplainGachaAgain::
+    setspeaker SP_NAME_TOBY
     msgbox MauvilleCity_GameCorner_Text_TobyExplain, MSGBOX_DEFAULT
     release
     end
@@ -757,7 +764,7 @@ MauvilleCity_GameCorner_EventScript_ChooseTMPrize::
 	end
 	
 MauvilleCity_GameCorner_EventScript_ChooseNewPrize::
-	@ multichoice 12, 0, MULTI_GAMECORNER_NEW, FALSE
+	multichoice 12, 0, MULTI_GAMECORNER_NEW, FALSE
 	switch VAR_RESULT
 	case 0, MauvilleCity_GameCorner_EventScript_RareCandy
 	case 1, MauvilleCity_GameCorner_EventScript_SunStone
@@ -769,13 +776,14 @@ MauvilleCity_GameCorner_EventScript_ChooseNewPrize::
 	end	
 
 MauvilleCity_GameCorner_EventScript_ChooseNewPrize2::
-	@ multichoice 12, 0, MULTI_GAMECORNER_NEW2, FALSE
+	multichoice 12, 0, MULTI_GAMECORNER_NEW2, FALSE
 	switch VAR_RESULT
 	case 0, MauvilleCity_GameCorner_EventScript_FireStone
 	case 1, MauvilleCity_GameCorner_EventScript_ThunderStone
 	case 2, MauvilleCity_GameCorner_EventScript_WaterStone
 	case 3, MauvilleCity_GameCorner_EventScript_LeafStone
-	case 4, MauvilleCity_GameCorner_EventScript_CancelTMSelect
+	case 4, MauvilleCity_GameCorner_EventScript_IceStone
+	case 5, MauvilleCity_GameCorner_EventScript_CancelTMSelect
 	goto MauvilleCity_GameCorner_EventScript_CancelTMSelect
 	end		
 
@@ -827,6 +835,12 @@ MauvilleCity_GameCorner_EventScript_LeafStone::
 	setvar VAR_0x8004, ITEM_LEAF_STONE
 	goto MauvilleCity_GameCorner_EventScript_ConfirmNewPrize
 
+MauvilleCity_GameCorner_EventScript_IceStone::
+	setvar VAR_TEMP_1, 10
+	bufferitemname STR_VAR_1, ITEM_ICE_STONE
+	setvar VAR_0x8004, ITEM_ICE_STONE
+	goto MauvilleCity_GameCorner_EventScript_ConfirmNewPrize
+
 MauvilleCity_GameCorner_EventScript_FireStone::
 	setvar VAR_TEMP_1, 4
 	bufferitemname STR_VAR_1, ITEM_FIRE_STONE
@@ -847,6 +861,7 @@ MauvilleCity_GameCorner_EventScript_ConfirmNewPrize::
 	case 7, MauvilleCity_GameCorner_EventScript_BuyLeafStone
 	case 8, MauvilleCity_GameCorner_EventScript_BuyChoiceBand
 	case 9, MauvilleCity_GameCorner_EventScript_BuyBrightPowder
+	case 10, MauvilleCity_GameCorner_EventScript_BuyIceStone
 	
 	end
 
@@ -965,7 +980,20 @@ MauvilleCity_GameCorner_EventScript_BuyLeafStone::
 	playse SE_SHOP
 	msgbox MauvilleCity_GameCorner_Text_HereYouGo, MSGBOX_DEFAULT
 	goto MauvilleCity_GameCorner_EventScript_ReturnToChooseNewPrize2
-	end	
+	end
+
+MauvilleCity_GameCorner_EventScript_BuyIceStone::
+	checkcoins VAR_TEMP_2
+	goto_if_lt VAR_TEMP_2, ICESTONE_COINS, MauvilleCity_GameCorner_EventScript_NotEnoughCoinsForNew2
+	checkitemspace ITEM_ICE_STONE
+	goto_if_eq VAR_RESULT, FALSE, MauvilleCity_GameCorner_EventScript_NoRoomForNew2
+	removecoins ICESTONE_COINS
+	additem ITEM_ICE_STONE
+	updatecoinsbox 1, 1
+	playse SE_SHOP
+	msgbox MauvilleCity_GameCorner_Text_HereYouGo, MSGBOX_DEFAULT
+	goto MauvilleCity_GameCorner_EventScript_ReturnToChooseNewPrize2
+	end
 
 MauvilleCity_GameCorner_EventScript_TMDoubleTeam::
 	setvar VAR_TEMP_1, 1

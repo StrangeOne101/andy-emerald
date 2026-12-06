@@ -4,9 +4,11 @@ MauvilleCity_BikeShop_MapScripts::
 MauvilleCity_BikeShop_EventScript_Rydel::
 	lock
 	faceplayer
+	setspeaker SP_NAME_RYDEL
 	goto_if_set FLAG_RECEIVED_BIKE, MauvilleCity_BikeShop_EventScript_AskSwitchBikes
 	goto_if_set FLAG_DECLINED_BIKE, MauvilleCity_BikeShop_EventScript_SkipGreeting
 	msgbox MauvilleCity_BikeShop_Text_RydelGreeting, MSGBOX_DEFAULT
+	setspeaker SP_NAME_RYDEL
 	msgbox MauvilleCity_BikeShop_Text_DidYouComeFromFarAway, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, MauvilleCity_BikeShop_EventScript_YesFar
 	goto_if_eq VAR_RESULT, NO, MauvilleCity_BikeShop_EventScript_NotFar
@@ -19,6 +21,7 @@ MauvilleCity_BikeShop_EventScript_SkipGreeting::
 	end
 
 MauvilleCity_BikeShop_EventScript_ChooseBike::
+    setspeaker SP_NAME_RYDEL
 	message MauvilleCity_BikeShop_Text_ExplainBikesChooseWhichOne
 	waitmessage
 	multichoice 21, 8, MULTI_BIKE, TRUE
@@ -29,6 +32,7 @@ MauvilleCity_BikeShop_EventScript_ChooseBike::
 
 MauvilleCity_BikeShop_EventScript_NotFar::
 	setflag FLAG_DECLINED_BIKE
+	setspeaker SP_NAME_RYDEL
 	msgbox MauvilleCity_BikeShop_Text_GuessYouDontNeedBike, MSGBOX_DEFAULT
 	release
 	end
@@ -59,6 +63,7 @@ MauvilleCity_BikeShop_EventScript_ComeBackToSwitchBikes::
 	end
 
 MauvilleCity_BikeShop_EventScript_AskSwitchBikes::
+    setspeaker SP_NAME_RYDEL
 	msgbox MauvilleCity_BikeShop_Text_WantToSwitchBikes, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, YES, MauvilleCity_BikeShop_EventScript_SwitchBikes
 	goto_if_eq VAR_RESULT, NO, MauvilleCity_BikeShop_EventScript_KeepBike
@@ -66,16 +71,19 @@ MauvilleCity_BikeShop_EventScript_AskSwitchBikes::
 
 @ If the player does not have a bike on them Rydel assumes its stored in the PC
 MauvilleCity_BikeShop_EventScript_SwitchBikes::
+    setspeaker SP_NAME_RYDEL
 	msgbox MauvilleCity_BikeShop_Text_IllSwitchBikes, MSGBOX_DEFAULT
 	checkitem ITEM_ACRO_BIKE
 	goto_if_eq VAR_RESULT, TRUE, MauvilleCity_BikeShop_EventScript_SwitchAcroForMach
 	checkitem ITEM_MACH_BIKE
 	goto_if_eq VAR_RESULT, TRUE, MauvilleCity_BikeShop_EventScript_SwitchMachForAcro
+    setspeaker SP_NAME_RYDEL
 	msgbox MauvilleCity_BikeShop_Text_OhYourBikeIsInPC, MSGBOX_DEFAULT
 	release
 	end
 
 MauvilleCity_BikeShop_EventScript_KeepBike::
+    setspeaker SP_NAME_RYDEL
 	msgbox MauvilleCity_BikeShop_Text_HappyYouLikeIt, MSGBOX_DEFAULT
 	release
 	end
@@ -176,84 +184,87 @@ MauvilleCity_BikeShop_EventScript_ExitAcroHandbook::
 	release
 	end
 
+SP_NAME_RYDEL:
+    .string "Rydel$"
+
 MauvilleCity_BikeShop_Text_RydelGreeting:
-	.string "Well, well, what have we here?\n"
-	.string "A most energetic customer!\p"
-	.string "Me? You may call me RYDEL.\n"
-	.string "I'm the owner of this cycle shop.$"
+	.string "Obrc, qqoi, gzmf opwx cv mkhm?\n"
+	.string "E vzvb xkbzxkbkv lfvlrdsy!\p"
+	.string "Jb? Vco kxu jjqc xn CDPNV.\n"
+	.string "S'i vwr jukuu sl obzf okuzc xtwt.$"
 
 MauvilleCity_BikeShop_Text_DidYouComeFromFarAway:
-	.string "RYDEL: Your RUNNING SHOES…\n"
-	.string "They're awfully filthy.\p"
-	.string "Did you come from far away?$"
+	.string "Pshg AHMFFBR XLQPZ…\n"
+	.string "Xanu'fy mugfnft wbozxj.\p"
+	.string "Njg ptx sztk tiyc mwm xvfz?$"
 
 MauvilleCity_BikeShop_Text_GuessYouDontNeedBike:
-	.string "RYDEL: Is that right?\p"
-	.string "Then, I guess you have no need for\n"
-	.string "any of my BIKES.$"
+	.string "Ou hgfi hxhlg?\p"
+	.string "Pozo, P trufb bgt sdwm my euyo dbh\n"
+	.string "cbf hh lz SCCXN.$"
 
 MauvilleCity_BikeShop_Text_ExplainBikesChooseWhichOne:
-	.string "RYDEL: Hm, hm… … … … …\p"
-	.string "You're saying that you came all this\n"
-	.string "way from LITTLEROOT?\p"
-	.string "My goodness!\n"
-	.string "That's ridiculously far!\p"
-	.string "If you had one of my BIKES, you could\n"
-	.string "go anywhere easily while feeling the\l"
-	.string "gentle caress of the wind!\p"
-	.string "I'll tell you what!\n"
-	.string "I'll give you a BIKE!\p"
-	.string "Oh, wait a second!\p"
-	.string "I forgot to tell you that there are\n"
-	.string "two kinds of BIKES!\p"
-	.string "They are the MACH BIKE and\n"
-	.string "the ACRO BIKE!\p"
-	.string "The MACH BIKE is for cyclists who want\n"
-	.string "to feel the wind with their bodies!\p"
-	.string "And an ACRO BIKE is for those who\n"
-	.string "prefer technical rides!\p"
-	.string "I'm a real sweetheart, so you can\n"
-	.string "have whichever one you like!\p"
-	.string "Which one will you choose?$"
+	.string "Yu, yx… … … … …\p"
+	.string "Prc'es tvnhhy catd dyo zvpa xka rwmz\n"
+	.string "rev btkz QCQXDBOEKK?\p"
+	.string "Bs orujhbax!\n"
+	.string "Llnx'f kygpoeyzfdvn pvo!\p"
+	.string "Sr ocp oyg rwk sg as FAMYP, vzd ufvyo\n"
+	.string "yc vvltcxpu zgjqir jtmcw ovqgxbk kvg\l"
+	.string "qpshed ffuixb es ljd uact!\p"
+	.string "S'st gocb ggb ozlf!\n"
+	.string "X've yblv oxb v GHFA!\p"
+	.string "Ci, nura t crlawn!\p"
+	.string "W cwmcsb rx zswr zdm aruh qbqdr qhq\n"
+	.string "vxh jagbn xg CLSHX!\p"
+	.string "Jxgz fgi qdy WDGS TAXX mbf\n"
+	.string "mwg FJLG FYTQ!\p"
+	.string "Att YXDD IXZK aw lxc vvgcjfeu ltb mkkm\n"
+	.string "if lvue okr yxmt hkqy psovl rprson!\p"
+	.string "Gka of OACI FCVX uh bxo qahtb syk\n"
+	.string "vcfash bkvkegxqw mahud!\p"
+	.string "M'x p emev dnmsclrqid, zr hgp feg\n"
+	.string "jowg fyfbemnyf wfg lga ippg!\p"
+	.string "Ufqgv zpc ahai dxq qbzzmg?$"
 
 MauvilleCity_BikeShop_Text_ChoseMachBike:
-	.string "{PLAYER} chose the MACH BIKE.$"
+	.string "{PLAYER} iquew eso KLVP OKFH.$"
 
 MauvilleCity_BikeShop_Text_ChoseAcroBike:
-	.string "{PLAYER} chose the ACRO BIKE.$"
+	.string "{PLAYER} bslus sxr QTUB DXYN.$"
 
 MauvilleCity_BikeShop_Text_ComeBackToSwitchBikes:
-	.string "RYDEL: If you get the urge to switch\n"
-	.string "BIKES, just come see me!$"
+	.string "Pq kys pws xgq nbud zq lyyoiu\n"
+	.string "SJPSZ, wxia zrlk zxg xh!$"
 
 MauvilleCity_BikeShop_Text_WantToSwitchBikes:
-	.string "RYDEL: Oh? Were you thinking about\n"
-	.string "switching BIKES?$"
+	.string "Dd? Djbk pce iwyltgec xucfr\n"
+	.string "xxsipojyk GJXHP?$"
 
 MauvilleCity_BikeShop_Text_IllSwitchBikes:
-	.string "RYDEL: Okay, no problem!\n"
-	.string "I'll switch BIKES for you!$"
+	.string "Lfxp, lu vmmpuwk!\n"
+	.string "N'bj gnonjv LQONE wuh zdn!$"
 
 MauvilleCity_BikeShop_Text_ExchangedMachForAcro:
-	.string "{PLAYER} got the MACH BIKE exchanged\n"
-	.string "for an ACRO BIKE.$"
+	.string "{PLAYER} kkw erz KEOU RHQF ynzpgixwf\n"
+	.string "srd er VAAD SRPQ.$"
 
 MauvilleCity_BikeShop_Text_ExchangedAcroForMach:
-	.string "{PLAYER} got the ACRO BIKE exchanged\n"
-	.string "for a MACH BIKE.$"
+	.string "{PLAYER} ugw nkq UODF VDFR wrtgsiphp\n"
+	.string "qpl b DQHG KUVB.$"
 
 MauvilleCity_BikeShop_Text_HappyYouLikeIt:
-	.string "RYDEL: Good, good!\n"
-	.string "I'm happy that you like it!$"
+	.string "UDKFY: Tfmy, utrt!\n"
+	.string "T'p ulgag lqkd htz tlpw ws!$"
 
 MauvilleCity_BikeShop_Text_OhYourBikeIsInPC:
-	.string "Oh? What happened to that BIKE\n"
-	.string "I gave you?\p"
-	.string "Oh, I get it, you stored it using your PC.\p"
-	.string "Well, take it out of PC storage,\n"
-	.string "and I'll be happy to exchange it!\p"
-	.string "May the wind always be at your back\n"
-	.string "on your adventure!$"
+	.string "Mq? Tfkf akeuyqyl mr ljdd MOPB\n"
+	.string "H ldxr ikl?\p"
+	.string "Uq, W omh bh, krp mfjuay vk cxtip pyag EM.\p"
+	.string "Diqy, lrtb vj zgw wd UY kvbbcem,\n"
+	.string "jvo K'fk do vhshg eu auaktriv pa!\p"
+	.string "Fid gyt xyhj yqpjea hh pu lrpn lxba\n"
+	.string "uy evof mgidsnhhk!$"
 
 MauvilleCity_BikeShop_Text_HandbooksAreInBack:
 	.string "I'm learning about BIKES while\n"

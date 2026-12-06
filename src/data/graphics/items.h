@@ -2107,6 +2107,15 @@ const u16 gItemIconPalette_JubilifeMuffin[] = INCGFX_U16("graphics/items/icon_pa
 const u32 gItemIcon_PokeshiDoll[] = INCGFX_U32("graphics/items/icons/pokeshi_doll.png", ".4bpp.smol");
 const u16 gItemIconPalette_PokeshiDoll[] = INCGFX_U16("graphics/items/icon_palettes/pokeshi_doll.pal", ".gbapal");
 
+const u32 gItemIcon_GachaTicketBasic[] = INCGFX_U32("graphics/items/icons/gacha_ticket_basic.png", ".4bpp.smol");
+const u16 gItemIconPalette_GachaTicketBasic[] = INCGFX_U16("graphics/items/icon_palettes/gacha_ticket_basic.pal", ".gbapal");
+const u32 gItemIcon_GachaTicketGreat[] = INCGFX_U32("graphics/items/icons/gacha_ticket_great.png", ".4bpp.smol");
+const u16 gItemIconPalette_GachaTicketGreat[] = INCGFX_U16("graphics/items/icon_palettes/gacha_ticket_great.pal", ".gbapal");
+const u32 gItemIcon_GachaTicketUltra[] = INCGFX_U32("graphics/items/icons/gacha_ticket_ultra.png", ".4bpp.smol");
+const u16 gItemIconPalette_GachaTicketUltra[] = INCGFX_U16("graphics/items/icon_palettes/gacha_ticket_ultra.pal", ".gbapal");
+const u32 gItemIcon_GachaTicketMaster[] = INCGFX_U32("graphics/items/icons/gacha_ticket_master.png", ".4bpp.smol");
+const u16 gItemIconPalette_GachaTicketMaster[] = INCGFX_U16("graphics/items/icon_palettes/gacha_ticket_master.pal", ".gbapal");
+
 const u32 gItemIcon_SwapSnack[] = INCGFX_U32("graphics/items/icons/swap_snack.png", ".4bpp.smol");
 const u16 gItemIconPalette_SwapSnack[] = INCGFX_U16("graphics/items/icon_palettes/swap_snack.pal", ".gbapal");
 

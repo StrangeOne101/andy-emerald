@@ -86,6 +86,7 @@ MauvilleCity_Gym_EventScript_Wattson::
 	goto_if_eq VAR_NEW_MAUVILLE_STATE, 2, MauvilleCity_Gym_EventScript_CompletedNewMauville
 	setspeaker SP_NAME_WATSON
 	msgbox MauvilleCity_Gym_Text_WattsonPostBattle, MSGBOX_DEFAULT
+	setvar VAR_MAUVILLE_CITY_STATE, 3
 	release
 	end
 

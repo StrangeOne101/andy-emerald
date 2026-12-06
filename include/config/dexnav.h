@@ -6,7 +6,7 @@
 
 // Flag/var defines
 #define DN_FLAG_SEARCHING             FLAG_DEXNAV_SEARCHING // Searching for mon
-#define DN_FLAG_DEXNAV_GET            FLAG_TOBY_RUSTBORO // DexNav shows in start menu
+#define DN_FLAG_DEXNAV_GET            FLAG_TRAINER_TOBY_RUSTBORO_TUNNEL // DexNav shows in start menu
 #define DN_FLAG_DETECTOR_MODE         FLAG_DEXNAV_DETECTOR_MODE // Allow player to find hidden mons
 #define DN_VAR_SPECIES                VAR_DEXNAV_SPECIES // Registered DexNav species
 #define DN_VAR_STEP_COUNTER           VAR_DEXNAV_STEPS // Steps for finding hidden Pokémon

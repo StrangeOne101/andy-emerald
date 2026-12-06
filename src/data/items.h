@@ -15832,6 +15832,71 @@ const struct ItemInfo gItemsInfo[] =
         .iconPic = gItemIcon_PokeshiDoll,
         .iconPalette = gItemIconPalette_PokeshiDoll,
     },
+
+    [ITEM_GACHA_TICKET_BASIC] =
+    {
+        .name = ITEM_NAME("Basic Gacha Ticket"),
+        .price = 300,
+        .description = COMPOUND_STRING(
+            "A ticket for a free\n"
+            "spin in the basic\n"
+            "tier gacha machine."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_SELLABLE,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_GachaTicketBasic,
+        .iconPalette = gItemIconPalette_GachaTicketBasic,
+    },
+    [ITEM_GACHA_TICKET_GREAT] =
+    {
+        .name = ITEM_NAME("Great Gacha Ticket"),
+        .price = 600,
+        .description = COMPOUND_STRING(
+            "A ticket for a free\n"
+            "spin in the great\n"
+            "tier gacha machine."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_SELLABLE,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_GachaTicketGreat,
+        .iconPalette = gItemIconPalette_GachaTicketGreat,
+    },
+
+    [ITEM_GACHA_TICKET_ULTRA] =
+    {
+        .name = ITEM_NAME("Ultra Gacha Ticket"),
+        .price = 1000,
+        .description = COMPOUND_STRING(
+            "A ticket for a free\n"
+            "spin in the ultra\n"
+            "tier gacha machine."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_SELLABLE,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_GachaTicketUltra,
+        .iconPalette = gItemIconPalette_GachaTicketUltra,
+    },
+
+    [ITEM_GACHA_TICKET_MASTER] =
+    {
+        .name = ITEM_NAME("Master Gacha Ticket"),
+        .price = 2000,
+        .description = COMPOUND_STRING(
+            "A ticket for a free\n"
+            "spin in the master\n"
+            "tier gacha machine."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_SELLABLE,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .iconPic = gItemIcon_GachaTicketMaster,
+        .iconPalette = gItemIconPalette_GachaTicketMaster,
+    },
+
+
 };
 
 #undef ITEM_NAME

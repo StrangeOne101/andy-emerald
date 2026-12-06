@@ -645,7 +645,7 @@
 #define TRAINER_WALLY_VR_4                  659
 #define TRAINER_WALLY_VR_5                  660
 #define TRAINER_TOBY_ROUTE_101              661
-#define TRAINER_TOBY_ROUTE_102              662 //TODO TOBY
+#define TRAINER_TOBY_ROUTE_102              662
 #define TRAINER_TOBY_ROUTE_103              663
 #define TRAINER_TOBY_ROUTE_104              664
 #define TRAINER_TOBY_ROUTE_105              665
@@ -849,7 +849,7 @@
 #define TRAINER_TOBY_RUSTBORO_CITY          522
 #define TRAINER_TOBY_2                      523
 #define TRAINER_TOBY_3                      524
-#define TRAINER_UNUSED_525                  525 //TODO UNUSED
+#define TRAINER_TOBY_4                      525
 #define TRAINER_DANIEL_Q1                   526
 #define TRAINER_DANIEL_Q2                   527
 #define TRAINER_DANIEL_Q3                   528
@@ -863,9 +863,9 @@
 #define TRAINER_MAY_ROUTE_119_TREECKO       592 //Same as above
 #define TRAINER_TOBY_SLATEPORT_CITY         593
 #define TRAINER_TOBY_RUSTBORO_TUNNEL        599
-#define TRAINER_UNUSED_600                  600 //TODO #UNUSED
-#define TRAINER_UNUSED_769                  769 //TODO #UNUSED
-#define TRAINER_UNUSED_20                   20 //TODO #UNUSED
+#define TRAINER_TOBY_ROUTE_110              600
+#define TRAINER_TOBY_ROUTE_117              769
+#define TRAINER_TOBY_ROUTE_111              20
 
 #define TRAINER_TOBY_1      855
 #define TRAINER_RL_REUBEN   856
@@ -883,8 +883,10 @@
 #define TRAINER_MATT_P      868
 #define TRAINER_SAM_H       869
 #define TRAINER_LOUIS       870
+#define TRAINER_TOBY_VERDANTURF_TOWN      871
+#define TRAINER_TOBY_MAUVILLE_CITY        872
 
-#define TRAINERS_COUNT_EMERALD     (TRAINER_LOUIS + 1) //Max is 0x85F or 1039
+#define TRAINERS_COUNT_EMERALD     (TRAINER_TOBY_MAUVILLE_CITY + 1) //Max is 0x85F or 1039
 #define MAX_TRAINERS_COUNT_EMERALD (TRAINERS_COUNT_EMERALD + 9)
 
 #if IS_FRLG

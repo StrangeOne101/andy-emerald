@@ -7734,7 +7734,7 @@ static inline s32 DoMoveDamageCalc(struct DamageContext *ctx)
     if (ctx->typeEffectivenessModifier == UQ_4_12(0.0))
         return 0;
 
-    if (gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_MAUVILLE_CITY_GYM)) {
+    if (gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_MAUVILLE_CITY_GYM) && gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_MAUVILLE_CITY_GYM)) {
         struct Pokemon *attackerMon = &gPlayerParty[gBattlerPartyIndexes[ctx->battlerAtk]];
         u8 metLocation = GetMonData(attackerMon, MON_DATA_MET_LOCATION);
 

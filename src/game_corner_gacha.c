@@ -53,6 +53,7 @@ enum
     GACHA_STATE_PROCESS_INPUT,
     GACHA_STATE_START_EXIT,
     GACHA_STATE_EXIT,
+    GACHA_STATE_TICKET_PROMPT,
     STATE_INIT_A,
     STATE_TIMER_1,
     STATE_TWIST,
@@ -115,7 +116,7 @@ enum {
 #define GACHA_BASIC_MIN_WAGER 50
 #define GACHA_GREAT_MIN_WAGER 250
 #define GACHA_ULTRA_MIN_WAGER 1000
-#define GACHA_MASTER_MIN_WAGER 4500
+#define GACHA_MASTER_MIN_WAGER 2500
 
 #define SPR_CREDIT_DIGITS SPR_CREDIT_DIG_1
 #define SPR_PLAYER_DIGITS SPR_PLAYER_DIG_1
@@ -153,9 +154,14 @@ struct Gacha {
     u16 wager;
     u32 waitTimer;
     u8 canGiveMon;
+    bool8 useTicket;
 };    
 
-static const u8 sText_FromGacha[] = _("You got {STR_VAR_1}!");
+static const u8 sText_FromGacha[] = _("You got {STR_VAR_1}!\nThat's a{STR_VAR_2} pull!");
+static const u8 sText_Common[] = _(" Common");
+static const u8 sText_Uncommon[] = _("n Uncommon");
+static const u8 sText_Rare[] = _(" Rare");
+static const u8 sText_UltraRare[] = _("n Ultra Rare");
 
 static const s8 sTradeBallVerticalVelocityTable[] =
 {
@@ -179,6 +185,8 @@ static EWRAM_DATA u8 sTextWindowId = 0;
 static void FadeToGachaScreen(u8 taskId);
 static void InitGachaScreen(void);
 static void GachaVBlankCallback(void);
+static void GachaAnimateSprites(void);
+static void HideGachaElementsBehindTicketPrompt(bool8 hidden);
 static void SpriteCB_BouncingPokeball(struct Sprite *);
 static void SpriteCB_BouncingPokeballArrive(struct Sprite *);
 
@@ -325,6 +333,31 @@ static const struct BgTemplate sGachaBGtemplates[] = {
         .priority = 0,
         .baseTile = 0
     }
+};
+
+static const struct WindowTemplate sGachaYesNoTemplate =
+{
+    .bg = GACHA_MENUS,
+    .tilemapLeft = 24,
+    .tilemapTop = 15,
+    .width = 5,
+    .height = 4,
+    .paletteNum = 15,
+    .baseBlock = 0x1B0,
+};
+
+static EWRAM_DATA u8 sTicketPromptWindowId;
+static const u8 sText_UseTicket[] = _("Use a gacha ticket?");
+
+static const struct WindowTemplate sTicketPromptTemplate =
+{
+    .bg = GACHA_MENUS,
+    .tilemapLeft = 2,
+    .tilemapTop = 16,
+    .width = 20,
+    .height = 2,
+    .paletteNum = 15,
+    .baseBlock = 0x1C4,
 };
 
 static const struct WindowTemplate sGachaWinTemplates[] = {
@@ -1356,10 +1389,29 @@ static void GachaVBlankCallback(void)
 static void GachaMainCallback(void)
 {
     RunTasks();
-    AnimateSprites();
+    GachaAnimateSprites();
     BuildOamBuffer();
     RunTextPrinters();
     UpdatePaletteFade();
+}
+
+static void GachaAnimateSprites(void) {
+    if (sGacha == NULL)
+        return;
+    if (sGacha->state == GACHA_STATE_TICKET_PROMPT) {
+
+        u8 ids[] = {sGacha->DigitalTextSpriteId, sGacha->PokemonOneSpriteId, sGacha->PokemonTwoSpriteId, sGacha->PokemonThreeSpriteId};
+
+        for (u8 i = 0; i < 4; i++) {
+            struct Sprite *sprite = &gSprites[ids[i]];
+            sprite->callback(sprite);
+            if (sprite->inUse)
+                AnimateSprite(sprite);
+        }
+    } else {
+        AnimateSprites();
+    }
+
 }
 
 static void SetCreditDigits(u16 num)
@@ -3066,6 +3118,20 @@ void ShowFinalMessage(void)
     LoadUserWindowBorderGfx(sTextWindowId, 0x214, BG_PLTT_ID(14));
     DrawStdWindowFrame(sTextWindowId, FALSE); 
     StringCopy(gStringVar1, GetSpeciesName(sGacha->CalculatedSpecies));
+    switch (sGacha->Rarity) {
+        case RARITY_COMMON:
+            StringCopy(gStringVar2, sText_Common);
+            break;
+        case RARITY_UNCOMMON:
+            StringCopy(gStringVar2, sText_Uncommon);
+            break;
+        case RARITY_RARE:
+            StringCopy(gStringVar2, sText_Rare);
+            break;
+        case RARITY_ULTRA_RARE:
+            StringCopy(gStringVar2, sText_UltraRare);
+            break;
+    }
     StringExpandPlaceholders(gStringVar4, sText_FromGacha);
     AddTextPrinterParameterized(sTextWindowId, FONT_NORMAL, gStringVar4, 0, 1, 0, 0);
     CopyWindowToVram(sTextWindowId, 3);
@@ -3111,17 +3177,84 @@ static u8 GetSpeciesGachaLevel(void)
     return level;
 }
 
+static void HideGachaElementsBehindTicketPrompt(bool8 hidden) {
+    gSprites[sGacha->KnobSpriteId].invisible = hidden;
+    gSprites[sGacha->CTAspriteId].invisible = hidden;
+    for (u8 i = 0; i < MAX_SPRITES_CREDIT; i++)
+        gSprites[sGacha->CreditSpriteIds[i]].invisible = hidden;
+    for (u8 i = 0; i < MAX_SPRITES_PLAYER; i++)
+        gSprites[sGacha->PlayerSpriteIds[i]].invisible = hidden;
+}
+
 static void GachaMain(u8 taskId)
 {
     switch (sGacha->state)
     {
     case GACHA_STATE_INIT:
         if (!gPaletteFade.active) {
-            sGacha->state = GACHA_STATE_PROCESS_INPUT;
+            if (CheckBagHasItem(ITEM_GACHA_TICKET_BASIC + (sGacha->GachaId - 1), 1)) {
+                sTicketPromptWindowId = AddWindow(&sTicketPromptTemplate);
+                FillWindowPixelBuffer(sTicketPromptWindowId, PIXEL_FILL(0));
+                PutWindowTilemap(sTicketPromptWindowId);
+                LoadUserWindowBorderGfx(sTicketPromptWindowId, 0x214, BG_PLTT_ID(14));
+                DrawStdWindowFrame(sTicketPromptWindowId, FALSE);
+                AddTextPrinterParameterized(sTicketPromptWindowId, FONT_NORMAL,
+                                            sText_UseTicket, 0, 1, TEXT_SKIP_DRAW, NULL);
+                CopyWindowToVram(sTicketPromptWindowId, COPYWIN_FULL);
+                CreateYesNoMenu(&sGachaYesNoTemplate, 0x214, 14, 0);
+                sGacha->state = GACHA_STATE_TICKET_PROMPT;
+                HideGachaElementsBehindTicketPrompt(TRUE);
+                //sGacha->useTicket = TRUE;
+            } else {
+                sGacha->state = GACHA_STATE_PROCESS_INPUT;
+            }
+
+
         }
         break;
     case GACHA_STATE_PROCESS_INPUT:
         HandleInput();
+        break;
+
+    case GACHA_STATE_TICKET_PROMPT:
+        switch (Menu_ProcessInputNoWrapClearOnChoose())
+        {
+            case 0: // Yes
+                sGacha->useTicket = TRUE;
+                // Set the minimum wager and update odds / canBetWager here.
+                ClearStdWindowAndFrame(sTicketPromptWindowId, TRUE);
+                RemoveWindow(sTicketPromptWindowId);
+                sGacha->canBetWager = TRUE;
+                sGacha->state = STATE_INIT_A;
+                HideGachaElementsBehindTicketPrompt(FALSE);
+                switch (sGacha->GachaId)
+                {
+                    default:
+                    case GACHA_BASIC:
+                        sGacha->wager = GACHA_BASIC_MIN_WAGER;
+                        break;
+                    case GACHA_GREAT:
+                        sGacha->wager = GACHA_GREAT_MIN_WAGER;
+                        break;
+                    case GACHA_ULTRA:
+                        sGacha->wager = GACHA_ULTRA_MIN_WAGER;
+                        break;
+                    case GACHA_MASTER:
+                        sGacha->wager = GACHA_MASTER_MIN_WAGER;
+                        break;
+                }
+                ResetMessage();
+                CalculatePullOdds();
+                break;
+            case 1: // No
+            case MENU_B_PRESSED:
+                sGacha->useTicket = FALSE;
+                ClearStdWindowAndFrame(sTicketPromptWindowId, TRUE);
+                RemoveWindow(sTicketPromptWindowId);
+                sGacha->state = GACHA_STATE_PROCESS_INPUT;
+                HideGachaElementsBehindTicketPrompt(FALSE);
+                break;
+        }
         break;
     case GACHA_STATE_START_EXIT:
         StartExitGacha();
@@ -3132,7 +3265,11 @@ static void GachaMain(u8 taskId)
     case STATE_INIT_A: // Initial state
         DeterminePokemonRarityAndNewStatus();
         PlaySE(SE_SHOP);
-        RemoveCoins(sGacha->wager);
+        if (sGacha->useTicket) {
+            RemoveBagItem(ITEM_GACHA_TICKET_BASIC + (sGacha->GachaId - 1), 1);
+        } else {
+            RemoveCoins(sGacha->wager);
+        }
         sGacha->wager = 0;
         ResetMessage();
         gSprites[sGacha->CTAspriteId].animNum = 0;
