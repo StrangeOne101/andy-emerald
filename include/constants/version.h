@@ -5,6 +5,6 @@
 
 #define TOBY_GAME_MAJOR 1
 #define TOBY_GAME_MINOR 0
-#define TOBY_GAME_FIX 0
+#define TOBY_GAME_FIX 1
 
 #endif //SCRIPTS_INC_VERSION_H

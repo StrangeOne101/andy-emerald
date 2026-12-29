@@ -1037,11 +1037,11 @@ Music: Girl
 Double Battle: No
 AI: Check Bad Move
 
-Azurill
+Krabby
 Level: 12
 IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
 
-Azurill
+Shellder
 Level: 12
 IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
 
@@ -5795,10 +5795,10 @@ Music: Twins
 Double Battle: No
 AI: Check Bad Move
 
-Plusle @ Oran Berry
+Grimer Alola
 Level: 14
 
-Minun @ Oran Berry
+Tauros
 Level: 14
 
 
@@ -6516,6 +6516,10 @@ Double Battle: No
 AI: Check Bad Move
 
 Seaking
+Level: 11
+IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
+
+Octillery
 Level: 11
 IVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe
 
@@ -9078,7 +9082,10 @@ Music: Male
 Double Battle: No
 AI: Check Bad Move
 
-Wingull
+Octillery
+Level: 13
+
+Seel
 Level: 13
 
 
@@ -10897,7 +10904,7 @@ Music: Female
 Double Battle: No
 AI: Check Bad Move
 
-Marill
+Pinsir
 Level: 9
 
 
@@ -11349,7 +11356,7 @@ Music: Hiker
 Double Battle: No
 AI: Check Bad Move
 
-Diglett
+Iran
 Level: 8
 
 
@@ -12686,10 +12693,10 @@ Music: Twins
 Double Battle: No
 AI: Check Bad Move
 
-Minun @ Oran Berry
+Venonat
 Level: 14
 
-Plusle @ Oran Berry
+Pidgeotto
 Level: 14
 
 
@@ -16926,6 +16933,9 @@ AI: Basic Trainer
 Ludicolo
 Level: 16
 
+Meowth
+Level: 16
+
 === TRAINER_SAM_H ===
 Name: Sam H
 Class: Carguy
@@ -17095,7 +17105,7 @@ Gastly
 Level: 25
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 
-Steve
+Steve @ Sitrus Berry
 Level: 25
 IVs: 25 HP / 25 Atk / 25 Def / 25 SpA / 25 SpD / 25 Spe
 
